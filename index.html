@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de costo por plato</title>
+<meta name="claude:search" content="Calculadora gratuita de food cost para un plato o bebida de restaurante peruano. Registras insumos con su presentación de compra (saco, caja, botella), merma de limpieza, una sub-receta y gastos indirectos, y ves el costo por porción, el food cost frente a tu meta, el margen y un precio sugerido en un ticket de comanda perforado. Abajo, tres planes de asesoría con precio fundador y botón a WhatsApp. Diseño azul cobalto y verde pino, tipo hoja de costeo de recetas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F7FB,#0B1B33);--paper:light-dark(#FFFFFF,#12284A);--ink:light-dark(#0E1726,#EAF0F8);--soft:light-dark(#4A5568,#A9B6C8);--line:light-dark(#D5DEEA,#24406B);--cob:#1B4DB1;--cobInk:light-dark(#1B4DB1,#8FB2FF);--pino:#0F5D4A;--menta:#2FD8A0;--noche:#0B1B33;--ok:light-dark(#0F7A52,#4FD39A);--warn:light-dark(#B84A00,#FFA45C);--red:light-dark(#C62839,#FF7B86);--wa:#0F7A52}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1;margin:0}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input,select{background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%;font-weight:600}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--cobInk);outline-offset:2px}
+button{cursor:pointer;border-radius:8px;min-height:44px;padding:10px 16px;border:1.5px solid var(--cobInk);color:var(--cobInk);background:transparent;font-weight:700}
+label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--cob);color:#fff;padding:18px 0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:12px}
+.brand i{width:28px;height:28px;border-radius:6px;background:var(--menta);display:grid;place-items:center;color:var(--noche);font-style:normal;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px}
+.pill{display:inline-block;background:var(--menta);color:var(--noche);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+header h1{font-size:clamp(42px,9vw,74px);letter-spacing:-.01em;max-width:16ch}
+header p{margin:10px 0 0;font-size:clamp(16px,2.2vw,19px);line-height:1.35;max-width:46ch;color:#DCE6FA}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;scroll-snap-align:start;background:#fff;color:var(--noche);border:2px solid #fff;border-radius:999px;min-height:42px;padding:8px 14px;font-size:15px;display:flex;align-items:center;gap:8px}
+.chips button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chips button[aria-pressed=true]{background:var(--noche);color:#fff;border-color:var(--menta)}
+</style>
+<header>
+  <div class="wrap">
+    <div class="brand"><i>AP</i>Ing. Anthony Ponce · Costos y operaciones para restaurantes</div>
+    <span class="pill">Gratis · 2 minutos · sin registro</span>
+    <h1>¿Cuánto te cuesta de verdad tu plato?</h1>
+    <p>Pon tus insumos como los compras: por saco, caja o botella. Te digo tu food cost y cuánto deberías cobrar.</p>
+    <div class="chips" role="group" aria-label="Cargar un ejemplo">
+      <button type="button" data-p="chaufa" id="p-chaufa" style="--c:#E0662A"><i></i>Arroz chaufa con pollo</button>
+      <button type="button" data-p="broaster" id="p-broaster" style="--c:#C9A227"><i></i>Pollo broaster con papas</button>
+      <button type="button" data-p="caldo" id="p-caldo" style="--c:#0F7A52"><i></i>Caldo de gallina</button>
+      <button type="button" data-p="chicha" id="p-chicha" style="--c:#6B2D8F"><i></i>Chicha morada</button>
+      <button type="button" data-p="vacio" id="p-vacio" style="--c:transparent"><i></i>Mi plato</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding:18px 0 32px}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.plato{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.plato .full{grid-column:1/-1}
+@media(max-width:640px){.plato{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:22px 0 10px;flex-wrap:wrap}
+.sec h2{font-size:clamp(22px,2.6vw,28px)}
+.sec span{font-size:14px;color:var(--soft)}
+.rows{display:grid;gap:8px}
+.row{background:var(--paper);border:1.5px solid var(--line);border-left:5px solid var(--cob);border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.row.sub{border-left-color:var(--pino)}
+.row .top{display:flex;gap:8px;align-items:end}
+.row .top>div{flex:1}
+.row .f{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,.7fr) minmax(0,1.9fr) minmax(0,.7fr);gap:8px;align-items:end}
+@media(max-width:560px){.row .f{grid-template-columns:repeat(2,minmax(0,1fr))}.row .f .buy{grid-column:1/-1}}
+.buy .in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.7fr) minmax(0,.9fr);gap:6px;align-items:center}
+.buy .in span{font-size:14px;color:var(--soft)}
+.row .foot{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);gap:8px;flex-wrap:wrap}
+.row .foot b{color:var(--ink)}
+.row button.x{border:none;font-size:22px;line-height:1;padding:0;width:44px;color:var(--soft);flex:none}
+.tag{display:inline-block;background:var(--pino);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts button{flex:1 1 200px;border-style:dashed}
+details.subr{margin-top:16px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:4px 14px 14px}
+details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.subhead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.note a{color:inherit}
+</style>
+<main>
+ <div class="wrap grid">
+  <section aria-labelledby="t-receta">
+    <div class="plato">
+      <div class="full"><label for="nombre">Plato o bebida</label><input id="nombre" autocomplete="off"></div>
+      <div><label for="precio">Precio carta S/</label><input id="precio" type="number" inputmode="decimal" min="0" step="0.5"></div>
+      <div><label for="rinde">Rinde (porc.)</label><input id="rinde" type="number" inputmode="numeric" min="1" step="1"></div>
+      <div><label for="ind">Indirectos %</label><input id="ind" type="number" inputmode="decimal" min="0" step="1"></div>
+      <div><label for="igv">Impuesto %</label><input id="igv" type="number" inputmode="decimal" min="0" step="0.5"></div>
+      <div><label for="meta">Meta %</label><input id="meta" type="number" inputmode="decimal" min="1" max="100" step="1"></div>
+    </div>
+    <div class="sec"><h2 id="t-receta">Insumos de la receta</h2><span id="rindeTxt" class="num"></span></div>
+    <div class="rows" id="rows"></div>
+    <div class="acts">
+      <button type="button" id="add">+ Agregar insumo</button>
+      <button type="button" id="addSub">+ Usar la sub-receta</button>
+    </div>
+
+    <details class="subr" id="subBox">
+      <summary>Sub-receta: salsa, crema o aderezo base (una en la versión gratis)</summary>
+      <div class="subhead">
+        <div><label for="sNombre">Nombre de la sub-receta</label><input id="sNombre" autocomplete="off"></div>
+        <div><label for="sRq">Rinde</label><input id="sRq" type="number" inputmode="decimal" min="1" step="any"></div>
+        <div><label for="sRu">Unidad</label><select id="sRu"><option value="ml">ml</option><option value="g">g</option></select></div>
+      </div>
+      <div class="rows" id="srows"></div>
+      <div class="acts"><button type="button" id="sAdd">+ Insumo de la sub-receta</button></div>
+      <p class="note" id="subTxt"></p>
+    </details>
+
+    <p class="note">Presentación de compra: escribe el precio tal como pagas, por ejemplo S/ 210 por 50 kg (saco) o S/ 16.50 por 30 und (caja de huevos). Aprovechamiento: lo que queda útil después de limpiar o pelar. Al elegir un insumo de la lista se carga un valor referencial; pésalo en tu cocina para afinarlo. Indirectos: empaque, gas y sal, especias o aceite que no anotas (5% por defecto).</p>
+    <p class="note">Ejemplos con precios referenciales de Lima. Recetas base: pollo broaster y chicha morada de <a href="https://www.directoalpaladar.com/recetas-de-carnes-y-aves/receta-pollo-broaster-metodo-peruano-para-conseguir-pollo-crujiente-muy-muy-sabroso">Directo al Paladar</a> (<a href="https://www.directoalpaladar.com/recetas-de-cocteles-y-bebidas/chicha-morada-bebida-peruana-hecha-maiz-frutas-especias">chicha</a>); caldo de gallina de <a href="https://www.infobae.com/peru/2026/09/10/receta-de-caldo-de-gallina/">Infobae</a>. Especias y aceite estimados.</p>
+  </section>
+
+  <style>
+  .tk{position:sticky;top:14px;background:var(--paper);border:2px solid var(--cobInk);border-bottom:none;border-radius:12px 12px 0 0;padding:18px 18px 24px;margin-bottom:16px}
+  .tk::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-12px;height:12px;background:radial-gradient(circle at 8px 0,transparent 6px,var(--cobInk) 6.5px,var(--cobInk) 8px,var(--paper) 8.5px) 0 0/16px 12px repeat-x}
+  @media(max-width:900px){.tk{position:relative;top:0}}
+  .tk .head{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--soft);border-bottom:2px dashed var(--line);padding-bottom:8px}
+  .big{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+  .big b{font-size:clamp(54px,14vw,80px);line-height:1;font-weight:600}
+  .verdict{font-weight:700;font-size:18px;margin:4px 0 10px}
+  .meter{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ok) 0 var(--a),var(--warn) var(--a) var(--m),var(--red) var(--m) 100%);margin:6px 0 26px}
+  .meter em{position:absolute;top:-9px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--ink);transform:translateX(-8px);transition:left .25s}
+  .meter span{position:absolute;top:14px;font-size:12px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
+  .lines{margin:0;padding:0;list-style:none;font-size:16px}
+  .lines li{display:flex;gap:6px;align-items:baseline;padding:5px 0}
+  .lines li::before{content:"";order:2;flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+  .lines li b{order:3;font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .lines li.m span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+  .stamp{position:absolute;right:14px;top:44px;transform:rotate(-6deg);color:var(--cobInk);border:3px double var(--cobInk);border-radius:6px;padding:1px 10px;font-weight:700;font-size:15px;opacity:0;transition:opacity .3s}
+  .stamp.on{opacity:.9}
+  .sim{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+  .sim p{margin:8px 0 0;font-weight:600}
+  .bridge{margin-top:14px;border-radius:10px;padding:14px;background:var(--noche);color:#EAF0F8}
+  .bridge p{margin:0 0 10px;font-weight:600}
+  .wa{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:12px;text-align:center}
+  .copy{margin-top:10px;width:100%}
+  .sign{margin:12px 0 0;font-size:12px;color:var(--soft);text-align:center}
+  </style>
+  <aside class="tk" id="res" aria-labelledby="t-res">
+    <div class="head"><span id="t-res">Comanda de costo</span><span id="tkName"></span></div>
+    <div class="stamp" id="stamp">Costeado</div>
+    <div class="big"><b id="fc" class="num" aria-live="polite">0%</b><span>food cost</span></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="meter" id="meter" aria-hidden="true"><em id="mark"></em><span id="mLab"></span></div>
+    <ul class="lines">
+      <li><span>Insumos por porción</span><b id="cIns"></b></li>
+      <li><span>Indirectos</span><b id="cInd"></b></li>
+      <li class="m"><span id="lMerma">Merma pagada</span><b id="cMerma"></b></li>
+      <li><span id="lCosto">Costo por porción</span><b id="costo"></b></li>
+      <li><span>Precio sin impuesto</span><b id="neto"></b></li>
+      <li><span>Margen por porción</span><b id="margen"></b></li>
+      <li><span>Precio sugerido</span><b id="sug"></b></li>
+      <li><span>Lo que más pesa</span><b id="top"></b></li>
+    </ul>
+    <div class="sim">
+      <label for="ventas">Porciones que vendes al mes</label>
+      <input id="ventas" type="number" inputmode="numeric" min="0" step="10">
+      <p id="mes"></p>
+    </div>
+    <div class="bridge"><p id="bTxt"></p><a class="wa" id="bWa" target="_blank" rel="noopener" href="https://wa.me/51941361559">Escribir al Ing. Anthony por WhatsApp</a></div>
+    <button type="button" class="copy" id="copy">Copiar resumen</button>
+    <p class="sign">Calculadora del Ing. Anthony Ponce · CIP 386040</p>
+  </aside>
+ </div>
+</main>
+
+<style>
+#planes{background:var(--noche);color:#EAF0F8;padding:clamp(28px,5vw,56px) 0}
+#planes h2{font-size:clamp(32px,5vw,54px);max-width:18ch}
+#planes .lead{max-width:58ch;margin:10px 0 0;font-size:17px;color:#C6D3E8}
+.fund{display:inline-block;background:var(--menta);color:var(--noche);font-weight:700;border-radius:999px;padding:5px 14px;margin:14px 0 22px;font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan.star{order:-1}}
+.plan{position:relative;background:#FFFFFF;color:#0E1726;border-radius:12px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.plan::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--rib)}
+.plan.star{outline:3px solid var(--menta);outline-offset:-3px}
+@media(min-width:901px){.plan.star{transform:translateY(-10px)}}
+.plan .tag2{align-self:flex-start;background:#1B4DB1;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 11px}
+.plan h3{font-size:26px}
+.plan .prom{margin:0;font-size:15px;color:#4A5568}
+.price{font-family:"IBM Plex Mono",monospace;font-size:36px;font-weight:600;line-height:1;margin-top:6px}
+.price small{font-family:"Source Sans 3",sans-serif;font-size:15px;font-weight:600}
+.reg{font-size:14px;color:#5B6576}
+.plan ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.plan li{margin-bottom:3px}
+.plan details{font-size:15px}
+.plan summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.plan .go{margin-top:auto}
+.plan .alt{display:block;text-align:center;border:2px solid #1B4DB1;color:#1B4DB1;border-radius:10px;min-height:48px;padding:12px;font-weight:700;text-decoration:none}
+.fine{font-size:13px;margin-top:18px;max-width:80ch;color:#C6D3E8}
+footer{background:var(--pino);color:#EAF7F1;padding:clamp(26px,4vw,44px) 0 calc(96px + env(safe-area-inset-bottom,0px))}
+@media(min-width:901px){footer{padding-bottom:36px}}
+footer .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){footer .top{grid-template-columns:minmax(0,1fr)}}
+footer h2{font-size:clamp(26px,3vw,36px);margin:0 0 8px}
+footer p{margin:0;max-width:60ch}
+.contact{border:2px solid var(--menta);border-radius:12px;padding:18px}
+.contact b{display:block;font-size:20px;color:var(--menta);font-family:"Barlow Semi Condensed",sans-serif}
+.contact a{color:inherit;font-weight:700}
+.legal{margin-top:24px;padding-top:14px;border-top:1px solid #2E7F69;font-size:13px;line-height:1.55;color:#CFEDE2}
+.legal p{max-width:none;margin:0 0 6px}
+</style>
+<section id="planes" aria-labelledby="t-planes">
+  <div class="wrap">
+    <h2 id="t-planes">Un plato es el comienzo. Costea toda tu carta.</h2>
+    <p class="lead">La calculadora gratuita costea un plato. Para tener toda tu carta con tus insumos, recetas y alertas cuando algo sube, elige un plan.</p>
+    <div class="fund">Precio fundador para los primeros 10 restaurantes</div>
+    <div class="plans">
+      <article class="plan" style="--rib:#0B1B33">
+        <h3>Carta Clara</h3>
+        <p class="prom">Sabes cuánto te cuesta cada plato.</p>
+        <div class="price">S/ 250 <small>pago único</small></div>
+        <div class="reg"><s>S/ 450</s> precio regular</div>
+        <ul><li>Hasta 15 platos costeados</li><li>Food cost, margen y precio sugerido</li><li>Reunión de 45 minutos</li></ul>
+        <a class="alt go" href="https://wa.me/51941361559?text=Hola%20Ing.%20Anthony%2C%20me%20interesa%20el%20plan%20Carta%20Clara" target="_blank" rel="noopener">Quiero Carta Clara</a>
+      </article>
+      <article class="plan star" style="--rib:#1B4DB1">
+        <span class="tag2">Más elegido</span>
+        <h3>Control de Margen</h3>
+        <p class="prom">Cada mes sabes qué plato te hace perder plata, y tu cocina pasa la inspección.</p>
+        <div class="price">S/ 590 <small>+ S/ 90 al mes</small></div>
+        <div class="reg"><s>S/ 990 + S/ 150 al mes</s> precio regular</div>
+        <ul><li>Hasta 40 platos costeados</li><li>Semáforo y dinero perdido sobre tu meta</li><li>Alerta de insumos que subieron</li><li>Diagnóstico de BPM de 1 hora en tu local</li></ul>
+        <details><summary>Ver todo lo que incluye</summary><ul><li>Actualización de precios y reunión mensual</li><li>Merma y aprovechamiento de tus 10 insumos principales</li><li>Capacitación a tu encargado</li><li>Soporte por WhatsApp</li></ul></details>
+        <a class="wa go" href="https://wa.me/51941361559?text=Hola%20Ing.%20Anthony%2C%20me%20interesa%20el%20plan%20Control%20de%20Margen" target="_blank" rel="noopener">Quiero Control de Margen</a>
+      </article>
+      <article class="plan" style="--rib:#0F5D4A">
+        <h3>Socio de Margen</h3>
+        <p class="prom">Te propongo cómo ganar más con tu carta.</p>
+        <div class="price">S/ 1,390 <small>+ S/ 220 al mes</small></div>
+        <div class="reg"><s>S/ 2,400 + S/ 400 al mes</s> precio regular · 2 cupos</div>
+        <ul><li>Todo lo de Control de Margen, hasta 80 platos</li><li>Rendimiento por etapa con tu kárdex</li><li>5 propuestas de mejora con su ahorro en soles</li></ul>
+        <details><summary>Ver todo lo que incluye</summary><ul><li>Qué platos empujar y cuáles revisar</li><li>Tendencias de costos mes a mes</li><li>Auditoría de BPM y plan de acción</li></ul></details>
+        <a class="alt go" href="https://wa.me/51941361559?text=Hola%20Ing.%20Anthony%2C%20me%20interesa%20el%20plan%20Socio%20de%20Margen" target="_blank" rel="noopener">Quiero Socio de Margen</a>
+      </article>
+    </div>
+    <p class="fine">Los planes con pago mensual tienen una permanencia mínima de 3 meses. Al llenarse los 10 cupos de precio fundador, rige el precio regular.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>¿Tu plato salió en rojo?</h2>
+        <p>Escríbeme con tu resultado y te digo por dónde empezar: mermas, porciones o precios de carta.</p>
+      </div>
+      <div class="contact">
+        <b>Ing. Anthony Ponce</b>
+        <p>Asesoría en costos, operaciones e inocuidad para restaurantes.</p>
+        <p style="margin-top:10px">Celular y WhatsApp: <a href="https://wa.me/51941361559" target="_blank" rel="noopener">+51 941 361 559</a><br>Correo: <a href="mailto:anthony.pp.1196@gmail.com">anthony.pp.1196@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Anthony Ponce · Ingeniero colegiado, CIP 386040 · RUC 10772825027 · Lima, Perú.</p>
+      <p>La calculadora, su metodología y los textos de esta página son obra del autor. Puedes usarla gratis para tu negocio; no está permitido copiarla, reproducirla ni usarla con fines comerciales sin autorización escrita.</p>
+      <p>Los resultados son referenciales y no constituyen asesoría tributaria ni contable. Los datos que escribes se guardan solo en tu navegador; no se envían a ningún servidor. Esta página no usa cookies de seguimiento.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--noche);color:#EAF0F8;display:flex;align-items:center;gap:12px;padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--menta);transition:transform .25s}
+.bar.hide{transform:translateY(115%)}
+.bar b{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600}
+.bar span{flex:1;font-size:14px;line-height:1.2}
+.bar button{border-color:#EAF0F8;color:#EAF0F8;padding:8px 14px}
+@media(min-width:901px){.bar{display:none}}
+</style>
+<div class="bar" id="bar" aria-hidden="true"><b id="bFc">0%</b><span id="bTx">food cost</span><button type="button" id="bGo" tabindex="-1">Ver detalle</button></div>
+
+<datalist id="lib"></datalist>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const S = n => 'S/ ' + (isFinite(n) ? n : 0).toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
+const P = n => (isFinite(n) ? n * 100 : 0).toLocaleString('es-PE', {maximumFractionDigits:1}) + '%';
+const WA = '51941361559';
+const PRES = {g:{kg:1000,g:1}, ml:{L:1000,ml:1}, und:{und:1,docena:12,ciento:100}};
+
+const LIB = [
+  ['Pollo entero con hueso','g','kg',85],['Pollo entero deshuesado','g','kg',65],['Pechuga de pollo','g','kg',90],
+  ['Gallina en presas','g','kg',80],['Panceta de cerdo','g','kg',85],['Carne de res (bistec)','g','kg',85],
+  ['Pescado entero','g','kg',50],['Filete de pescado','g','kg',95],['Arroz','g','kg',100],['Fideos','g','kg',100],
+  ['Papa amarilla','g','kg',80],['Papa blanca','g','kg',85],['Camote','g','kg',82],['Yuca','g','kg',75],
+  ['Cebolla roja','g','kg',90],['Cebolla china','g','kg',70],['Tomate','g','kg',90],['Zanahoria','g','kg',85],
+  ['Ají amarillo','g','kg',75],['Limón (jugo)','g','kg',45],['Culantro','g','kg',60],['Ajo','g','kg',85],
+  ['Huevo','und','und',100],['Pan francés','und','und',100],['Aceite vegetal','ml','L',100],['Sillao','ml','L',100],
+  ['Leche','ml','L',100],['Maíz morado','g','kg',100],['Azúcar','g','kg',100],['Harina de trigo','g','kg',100]
+];
+$('lib').innerHTML = LIB.map(x => `<option value="${x[0]}"></option>`).join('');
+
+const R = (n,q,u,p,pq,pu,r) => ({n,q,u,p,pq,pu,r});
+const presets = {
+  chaufa:{nombre:'Arroz chaufa con pollo',precio:18,rinde:1,ventas:600,porcion:'plato',rows:[
+    R('Arroz',180,'g',210,50,'kg',100),R('Pollo entero deshuesado',120,'g',10.5,1,'kg',65),R('Huevo',1,'und',16.5,30,'und',100),
+    R('Cebolla china',20,'g',5,1,'kg',70),R('Sillao',15,'ml',8,1,'L',100),R('Aceite vegetal',20,'ml',47,5,'L',100)],
+    sub:{n:'',rq:'',ru:'ml',rows:[]}},
+  broaster:{nombre:'Pollo broaster con papas fritas (1/4)',precio:22,rinde:4,ventas:400,porcion:'cuarto de pollo',rows:[
+    R('Pollo entero con hueso',1600,'g',10.5,1,'kg',85),R('Harina de trigo',90,'g',4.5,1,'kg',100),R('Leche',100,'ml',5.5,1,'L',100),
+    R('Vinagre',50,'ml',4,1,'L',100),R('Ají amarillo',30,'g',7,1,'kg',75),R('Comino molido',5,'g',4,100,'g',100),
+    R('Ajo en polvo',5,'g',4,100,'g',100),R('Papa amarilla',800,'g',4.5,1,'kg',80),R('Aceite para freír (consumo)',300,'ml',47,5,'L',100),
+    {n:'Crema de ají pollero',q:120,u:'ml',sub:true}],
+    sub:{n:'Crema de ají pollero',rq:500,ru:'ml',rows:[
+      R('Ají amarillo',200,'g',7,1,'kg',75),R('Huacatay',30,'g',10,1,'kg',60),R('Queso fresco',100,'g',22,1,'kg',100),
+      R('Aceite vegetal',150,'ml',47,5,'L',100),R('Limón (jugo)',60,'g',6,1,'kg',45)]}},
+  caldo:{nombre:'Caldo de gallina',precio:28,rinde:6,ventas:300,porcion:'plato',rows:[
+    R('Gallina en presas',1500,'g',14,1,'kg',80),R('Fideos',300,'g',5,1,'kg',100),R('Papa amarilla',900,'g',4.5,1,'kg',80),
+    R('Huevo',6,'und',16.5,30,'und',100),R('Cebolla roja',150,'g',3.2,1,'kg',90),R('Zanahoria',120,'g',2.5,1,'kg',85),
+    R('Apio',100,'g',4,1,'kg',80),R('Ajo',15,'g',12,1,'kg',85),R('Kion',20,'g',8,1,'kg',85),
+    R('Hierbabuena',20,'g',10,1,'kg',70),R('Cebolla china',50,'g',5,1,'kg',70),R('Limón (jugo)',150,'g',6,1,'kg',45),R('Orégano seco',2,'g',3,100,'g',100)],
+    sub:{n:'',rq:'',ru:'ml',rows:[]}},
+  chicha:{nombre:'Chicha morada (vaso 300 ml)',precio:6.5,rinde:8,ventas:900,porcion:'vaso',rows:[
+    R('Maíz morado',500,'g',6,1,'kg',100),R('Piña',1,'und',4.5,1,'und',100),R('Manzana',300,'g',5,1,'kg',100),
+    R('Azúcar',250,'g',4,1,'kg',100),R('Limón (jugo)',80,'g',6,1,'kg',45),R('Canela en rama',5,'g',4,100,'g',100),
+    R('Clavo de olor',2,'g',6,100,'g',100),R('Anís',8,'g',3,100,'g',100)],
+    sub:{n:'',rq:'',ru:'ml',rows:[]}},
+  vacio:{nombre:'',precio:'',rinde:1,ventas:'',porcion:'porción',rows:[R('','','g','',1,'kg',100)],sub:{n:'',rq:'',ru:'ml',rows:[]}}
+};
+
+const KEY = 'calc-plato-v3';
+let st;
+function fresh(p, keep){ return {...structuredClone(presets[p]), ind: keep?.ind ?? 5, igv: keep?.igv ?? 18, meta: keep?.meta ?? 30, preset: p}; }
+function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.rows) && s.sub) return s; } catch(e){} return fresh('broaster'); }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+function esc(v){ return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function gross(r){ const f = (PRES[r.u]||PRES.g)[r.pu] || 1; const pq = (+r.pq||0) * f; return pq ? (+r.q||0) * (+r.p||0) / pq : 0; }
+function line(r){ return gross(r) / Math.max((+r.r||100)/100, 0.01); }
+function subUnit(){ const s = st.sub; const tot = s.rows.reduce((a,r)=>a+line(r),0); return (+s.rq>0) ? tot / +s.rq : 0; }
+function cost(r){ return r.sub ? (+r.q||0) * subUnit() : line(r); }
+function merma(r){ return r.sub ? 0 : line(r) - gross(r); }
+
+function rowHTML(r, i, pre){
+  const id = pre + i;
+  if (r.sub) return `<div class="row sub" data-i="${i}">
+    <div class="top"><div><label>Sub-receta</label><div style="font-weight:700;min-height:44px;display:flex;align-items:center">${esc(st.sub.n || 'Sub-receta sin nombre')}<span class="tag">base</span></div></div>
+    <button type="button" class="x" aria-label="Quitar" data-del="${i}">×</button></div>
+    <div class="f"><div><label for="q${id}">Cantidad</label><input id="q${id}" data-k="q" type="number" inputmode="decimal" min="0" step="any" value="${esc(r.q)}"></div>
+    <div><label>Unidad</label><div style="min-height:44px;display:flex;align-items:center;font-weight:700">${esc(st.sub.ru)}</div></div></div>
+    <div class="foot"><span>Costo según la sub-receta</span><b class="num" id="c${id}"></b></div></div>`;
+  const pres = Object.keys(PRES[r.u] || PRES.g);
+  return `<div class="row" data-i="${i}">
+    <div class="top"><div><label for="n${id}">Insumo</label><input id="n${id}" data-k="n" list="lib" value="${esc(r.n)}" autocomplete="off" placeholder="Pollo entero con hueso"></div>
+    <button type="button" class="x" aria-label="Quitar insumo" data-del="${i}">×</button></div>
+    <div class="f">
+      <div><label for="q${id}">Cantidad</label><input id="q${id}" data-k="q" type="number" inputmode="decimal" min="0" step="any" value="${esc(r.q)}"></div>
+      <div><label for="u${id}">Unidad</label><select id="u${id}" data-k="u">${Object.keys(PRES).map(k=>`<option${k===r.u?' selected':''}>${k}</option>`).join('')}</select></div>
+      <div class="buy"><label for="p${id}">Lo compras a</label><div class="in">
+        <input id="p${id}" data-k="p" type="number" inputmode="decimal" min="0" step="any" value="${esc(r.p)}" aria-label="Precio de compra en soles">
+        <span>por</span>
+        <input id="pq${id}" data-k="pq" type="number" inputmode="decimal" min="0" step="any" value="${esc(r.pq)}" aria-label="Cantidad de la presentación">
+        <select id="pu${id}" data-k="pu" aria-label="Unidad de la presentación">${pres.map(k=>`<option${k===r.pu?' selected':''}>${k}</option>`).join('')}</select></div></div>
+      <div><label for="r${id}">Aprov. %</label><input id="r${id}" data-k="r" type="number" inputmode="decimal" min="1" max="100" step="1" value="${esc(r.r)}"></div>
+    </div>
+    <div class="foot"><span id="m${id}"></span><b class="num" id="c${id}"></b></div></div>`;
+}
+
+function drawRows(){
+  $('rows').innerHTML = st.rows.map((r,i)=>rowHTML(r,i,'a')).join('');
+  $('srows').innerHTML = st.sub.rows.map((r,i)=>rowHTML(r,i,'s')).join('');
+}
+function draw(){
+  drawRows();
+  ['nombre','precio','rinde','ind','igv','meta','ventas'].forEach(k => $(k).value = st[k] ?? '');
+  $('sNombre').value = st.sub.n; $('sRq').value = st.sub.rq; $('sRu').value = st.sub.ru;
+  if (st.sub.rows.length) $('subBox').open = true;
+  document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === st.preset)));
+  calc();
+}
+
+function calc(){
+  const paint = (list, pre) => list.forEach((r,i) => {
+    const c = $('c'+pre+i); if (c) c.textContent = S(cost(r));
+    const m = $('m'+pre+i); if (m) { const mm = merma(r); m.textContent = mm > 0.005 ? `Merma pagada: ${S(mm)}` : 'Sin merma'; }
+  });
+  paint(st.rows,'a'); paint(st.sub.rows,'s');
+  const su = subUnit();
+  $('subTxt').textContent = st.sub.rows.length ? `Costo de la sub-receta: ${S(su*1000)} por ${st.sub.ru==='ml'?'L':'kg'}. Agrégala al plato con "Usar la sub-receta".` : 'Arma aquí una salsa o crema una sola vez y úsala en el plato como un insumo más.';
+
+  const costs = st.rows.map(cost);
+  const total = costs.reduce((a,b)=>a+b,0);
+  const mTot = st.rows.reduce((a,r)=>a+merma(r),0);
+  const rinde = Math.max(1, Math.round(+st.rinde || 1));
+  const ind = (+st.ind || 0) / 100;
+  const ins = total / rinde, indS = ins * ind, costo = ins + indS;
+  const por = st.porcion || 'porción';
+  const igv = (+st.igv || 0) / 100, meta = (+st.meta || 30) / 100, al = 0.03;
+  const neto = (+st.precio || 0) / (1 + igv);
+  const fc = neto > 0 ? costo / neto : 0;
+  const sug = costo / meta * (1 + igv);
+  const margen = neto - costo, ventas = +st.ventas || 0;
+  const sobre = Math.max(0, costo - neto * meta);
+
+  $('rindeTxt').textContent = rinde > 1 ? `Receta: ${S(total)} · rinde ${rinde}` : `Insumos: ${S(total)}`;
+  $('lCosto').textContent = 'Costo por ' + por;
+  $('tkName').textContent = st.nombre || 'Mi plato';
+  let col = 'var(--ok)', txt = 'Dentro de tu meta. Buen plato para empujar.', lvl = 'ok';
+  if (!neto) { col = 'var(--soft)'; txt = 'Escribe el precio en carta para ver tu food cost.'; lvl = 'none'; }
+  else if (fc > meta) { col = 'var(--red)'; txt = 'Sobre tu meta: este plato te quita margen.'; lvl = 'red'; }
+  else if (fc > meta - al) { col = 'var(--warn)'; txt = 'Al límite. Cualquier alza lo pasa de tu meta.'; lvl = 'warn'; }
+  $('fc').textContent = P(fc); $('fc').style.color = col;
+  $('verdict').textContent = txt; $('verdict').style.color = col;
+  $('stamp').classList.toggle('on', total > 0 && neto > 0);
+  const scale = Math.max(0.6, fc * 1.15, meta * 1.4), m = $('meter');
+  m.style.setProperty('--a', ((meta - al) / scale * 100) + '%'); m.style.setProperty('--m', (meta / scale * 100) + '%');
+  $('mark').style.left = Math.min(100, fc / scale * 100) + '%';
+  $('mLab').style.left = (meta / scale * 100) + '%'; $('mLab').textContent = 'meta ' + P(meta);
+
+  $('cIns').textContent = S(ins); $('cInd').textContent = S(indS);
+  $('cMerma').textContent = S(mTot / rinde); $('lMerma').textContent = 'Merma pagada (incluida)';
+  $('costo').textContent = S(costo); $('neto').textContent = S(neto);
+  $('margen').textContent = S(margen); $('sug').textContent = S(sug);
+  let ti = -1; costs.forEach((c,i)=>{ if (ti < 0 || c > costs[ti]) ti = i; });
+  $('top').textContent = ti >= 0 && total > 0 ? `${(st.rows[ti].sub ? st.sub.n : st.rows[ti].n) || 'Insumo'} (${P(costs[ti]/total)})` : '—';
+
+  const loss = sobre * ventas;
+  $('mes').textContent = !ventas || !neto ? 'Escribe cuántas porciones vendes para ver el impacto.'
+    : sobre > 0 ? `Pierdes ${S(loss)} al mes frente a tu meta. Al año son ${S(loss * 12)}.`
+    : `Ganas ${S(margen * ventas)} de margen bruto al mes con este plato.`;
+  $('bTxt').textContent = lvl === 'red' ? (loss ? `Este plato te cuesta ${S(loss)} de más cada mes. Tu carta tiene más platos así. ¿Los revisamos juntos?` : 'Este plato está sobre tu meta. Tu carta tiene más platos así. ¿Los revisamos juntos?')
+    : lvl === 'warn' ? 'Estás al límite de tu meta. Un ajuste de porción o de compra te devuelve margen.'
+    : 'Buen plato. ¿Y el resto de tu carta?';
+  $('bWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola Ing. Anthony, costeé ${st.nombre || 'un plato'}: food cost ${P(fc)} con meta ${P(meta)}. Quiero costear mi carta.`)}`;
+  $('bFc').textContent = P(fc);
+  $('bFc').style.color = lvl === 'red' ? '#FF7B86' : lvl === 'warn' ? '#FFA45C' : lvl === 'ok' ? '#2FD8A0' : '#EAF0F8';
+  $('bTx').textContent = lvl === 'none' ? 'food cost' : `food cost · ${lvl === 'red' ? 'sobre la meta' : lvl === 'warn' ? 'al límite' : 'dentro de la meta'}`;
+  st._r = {costo, neto, fc, sug, margen, sobre, ventas, meta, por, mer: mTot / rinde};
+  save();
+}
+
+function unpress(){ st.preset = null; document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed','false')); }
+function bindRows(box, list){
+  box.addEventListener('input', e => {
+    const t = e.target, row = t.closest('.row'); if (!row || !t.dataset.k) return;
+    const r = list()[+row.dataset.i], k = t.dataset.k;
+    r[k] = t.value; unpress();
+    if (k === 'u') { r.pu = Object.keys(PRES[r.u])[0]; r.pq = 1; const id = t.id; drawRows(); calc(); $(id).focus(); return; }
+    calc();
+  });
+  box.addEventListener('change', e => {
+    const t = e.target; if (t.dataset.k !== 'n') return;
+    const row = t.closest('.row'), r = list()[+row.dataset.i];
+    const hit = LIB.find(x => x[0].toLowerCase() === t.value.trim().toLowerCase()); if (!hit) return;
+    r.u = hit[1]; r.pu = hit[2]; if (!+r.pq) r.pq = 1; r.r = hit[3];
+    const id = t.id; drawRows(); calc(); $(id).focus();
+  });
+  box.addEventListener('click', e => {
+    const d = e.target.dataset.del; if (d === undefined) return;
+    list().splice(+d, 1); unpress(); drawRows(); calc();
+  });
+}
+bindRows($('rows'), () => st.rows);
+bindRows($('srows'), () => st.sub.rows);
+
+$('add').addEventListener('click', () => { st.rows.push(R('','','g','',1,'kg',100)); drawRows(); calc(); $('na'+(st.rows.length-1)).focus(); });
+$('addSub').addEventListener('click', () => {
+  $('subBox').open = true;
+  if (!st.sub.rows.length) { st.sub.rows.push(R('','','g','',1,'kg',100)); drawRows(); calc(); $('ns0').focus(); return; }
+  if (!st.rows.some(r => r.sub)) st.rows.push({n:st.sub.n, q:30, u:st.sub.ru, sub:true});
+  drawRows(); calc();
+});
+$('sAdd').addEventListener('click', () => { st.sub.rows.push(R('','','g','',1,'kg',100)); drawRows(); calc(); $('ns'+(st.sub.rows.length-1)).focus(); });
+$('sNombre').addEventListener('input', e => { st.sub.n = e.target.value; drawRows(); calc(); });
+$('sRq').addEventListener('input', e => { st.sub.rq = e.target.value; calc(); });
+$('sRu').addEventListener('change', e => { st.sub.ru = e.target.value; drawRows(); calc(); });
+['nombre','precio','rinde','ind','igv','meta','ventas'].forEach(k => $(k).addEventListener('input', e => { st[k] = e.target.value; calc(); }));
+document.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st = fresh(b.dataset.p, st); $('subBox').open = false; draw(); });
+$('bGo').addEventListener('click', () => $('res').scrollIntoView({behavior:'smooth', block:'start'}));
+$('copy').addEventListener('click', async () => {
+  const r = st._r;
+  const lines = [st.nombre || 'Mi plato', `Costo por ${r.por}: ${S(r.costo)}`, `Food cost: ${P(r.fc)} (meta ${P(r.meta)})`,
+    `Margen por ${r.por}: ${S(r.margen)}`, `Precio sugerido: ${S(r.sug)}`, `Merma pagada por ${r.por}: ${S(r.mer)}`];
+  if (r.ventas && r.sobre > 0) lines.push(`Sobrecosto al mes: ${S(r.sobre * r.ventas)}`);
+  lines.push('', 'Calculado con la calculadora del Ing. Anthony Ponce (CIP 386040) · WhatsApp +51 941 361 559');
+  try { await navigator.clipboard.writeText(lines.join('\n')); $('copy').textContent = 'Copiado'; }
+  catch(e) { $('copy').textContent = 'No se pudo copiar'; }
+  setTimeout(() => $('copy').textContent = 'Copiar resumen', 1800);
+});
+
+const seen = new Set();
+const barObs = new IntersectionObserver(es => {
+  es.forEach(x => x.isIntersecting ? seen.add(x.target.id) : seen.delete(x.target.id));
+  $('bar').classList.toggle('hide', seen.size > 0);
+}, {threshold: 0.15});
+['res','planes'].forEach(id => barObs.observe($(id)));
+
+st = load();
+draw();
+}
+</script>
+</body>
+</html>
