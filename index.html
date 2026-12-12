@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calculadora de costo por plato</title>
-<meta name="claude:search" content="Calculadora gratuita de food cost para un plato o bebida de restaurante peruano. Registras insumos con su presentación de compra (saco, caja, botella), merma de limpieza, una sub-receta y gastos indirectos, y ves el costo por porción, el food cost frente a tu meta, el margen y un precio sugerido en un ticket de comanda perforado. Simula cuánto le pega a tu plato el alza de un insumo y ve su precio de alerta. Incluye las alzas de noviembre 2026 según el INEI. Abajo, tres planes de asesoría con precio fundador y botón a WhatsApp. Diseño azul cobalto y verde pino, tipo hoja de costeo de recetas.">
+<meta name="claude:search" content="Calculadora gratuita de food cost para un plato o bebida de restaurante peruano. Registras insumos con su presentación de compra (saco, caja, botella), merma de limpieza, una sub-receta y gastos indirectos, y ves el costo por porción, el food cost frente a tu meta, el margen y un precio sugerido en un ticket de comanda perforado. Simula cuánto le pega a tu plato el alza de un insumo y ve su precio de alerta y un semáforo por insumo. Arriba, las alzas de noviembre 2026 según el INEI, sombreadas en rojo. Abajo, tres planes de asesoría con precio fundador y botón a WhatsApp. Diseño azul cobalto y verde pino, tipo hoja de costeo de recetas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -41,17 +41,23 @@ header p{margin:10px 0 0;font-size:clamp(16px,2.2vw,19px);line-height:1.35;max-w
 </style>
 <header>
   <div class="wrap">
-    <div class="brand"><i>AP</i>Ing. Anthony Ponce · Costos y operaciones para restaurantes</div>
-    <span class="pill">Gratis · 2 minutos · sin registro</span>
-    <h1>¿Cuánto te cuesta de verdad tu plato?</h1>
-    <p>Pon tus insumos como los compras: por saco, caja o botella. Te digo tu food cost y cuánto deberías cobrar.</p>
+    <div class="hrow"><div class="brand"><i>AP</i>Ing. Anthony Ponce · Costos y operaciones para restaurantes</div><span class="pill">Gratis · 2 minutos · sin registro</span></div>
+    <div class="hgrid">
+      <h1>¿Cuánto te cuesta de verdad tu plato?</h1>
+      <p>Pon tus insumos como los compras: por saco, caja o botella. Te digo tu food cost, cuánto deberías cobrar y cuánto te pega si un insumo sube.</p>
+    </div>
     <div class="chips" role="group" aria-label="Cargar un ejemplo">
       <button type="button" data-p="chaufa" id="p-chaufa" style="--c:#E0662A"><i></i>Arroz chaufa con pollo</button>
-      <button type="button" data-p="broaster" id="p-broaster" style="--c:#C9A227"><i></i>Pollo broaster con papas</button>
-      <button type="button" data-p="caldo" id="p-caldo" style="--c:#0F7A52"><i></i>Caldo de gallina</button>
+      <button type="button" data-p="broaster" id="p-broaster" style="--c:#B45309"><i></i>Pollo broaster con papas</button>
+      <button type="button" data-p="ceviche" id="p-ceviche" style="--c:#0F7A52"><i></i>Ceviche de pescado</button>
       <button type="button" data-p="chicha" id="p-chicha" style="--c:#6B2D8F"><i></i>Chicha morada</button>
       <button type="button" data-p="vacio" id="p-vacio" style="--c:transparent"><i></i>Mi plato</button>
     </div>
+    <section class="alza" aria-labelledby="t-alza">
+      <h2 id="t-alza">Comanda de alza <span>INEI · Lima · nov-2026</span></h2>
+      <ol><li title="Zanahoria: +65.6% en noviembre 2026, Lima Metropolitana (INEI)"><span>Zanahoria</span><b>▲ +65.6%</b></li><li title="Poro: +49.0% en noviembre 2026, Lima Metropolitana (INEI)"><span>Poro</span><b>▲ +49.0%</b></li><li title="Betarraga: +30.9% en noviembre 2026, Lima Metropolitana (INEI)"><span>Betarraga</span><b>▲ +30.9%</b></li><li title="Bonito: +24.1% en noviembre 2026, Lima Metropolitana (INEI)"><span>Bonito</span><b>▲ +24.1%</b></li><li title="Zapallo macre: +23.3% en noviembre 2026, Lima Metropolitana (INEI)"><span>Zapallo macre</span><b>▲ +23.3%</b></li><li title="Papa huayro: +22.1% en noviembre 2026, Lima Metropolitana (INEI)"><span>Papa huayro</span><b>▲ +22.1%</b></li><li title="Papa color: +19.4% en noviembre 2026, Lima Metropolitana (INEI)"><span>Papa color</span><b>▲ +19.4%</b></li><li title="Papa blanca: +18.1% en noviembre 2026, Lima Metropolitana (INEI)"><span>Papa blanca</span><b>▲ +18.1%</b></li><li title="Cebolla de cabeza: +14.4% en noviembre 2026, Lima Metropolitana (INEI)"><span>Cebolla</span><b>▲ +14.4%</b></li></ol>
+      <details><summary>Fuente: INEI, boletín de precios de noviembre 2026 · ver detalle</summary><p>Variación de precios al consumidor en Lima Metropolitana, noviembre frente a octubre de 2026, según el <a href="https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-de-precios.pdf" target="_blank" rel="noopener">boletín de precios del INEI</a>. Azúcar: +2.4% la rubia y +1.2% la blanca (promedio nacional). Limón: el INEI no reporta alza en Lima; lo vigilamos porque el <a href="https://enfen.imarpe.gob.pe/comunicados/" target="_blank" rel="noopener">ENFEN</a> mantiene la alerta de El Niño Costero. Actualizado el 12 de diciembre de 2026.</p></details>
+    </section>
   </div>
 </header>
 
@@ -98,6 +104,7 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
       <div><label for="meta">Meta %</label><input id="meta" type="number" inputmode="decimal" min="1" max="100" step="1"></div>
     </div>
     <div class="sec"><h2 id="t-receta">Insumos de la receta</h2><span id="rindeTxt" class="num"></span></div>
+    <p class="leg"><b>Semáforo:</b> cuántos puntos sube tu food cost si el insumo sube 10%. <span class="sm g">✓ Bajo</span> <span class="sm a">! Medio</span> <span class="sm r">✖ Crítico</span> <span class="up">▲ = alza INEI</span></p>
     <div class="rows" id="rows"></div>
     <div class="acts">
       <button type="button" id="add">+ Agregar insumo</button>
@@ -117,7 +124,7 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     </details>
 
     <p class="note">Presentación de compra: escribe el precio tal como pagas, por ejemplo S/ 210 por 50 kg (saco) o S/ 16.50 por 30 und (caja de huevos). Aprovechamiento: lo que queda útil después de limpiar o pelar. Al elegir un insumo de la lista se carga un valor referencial; pésalo en tu cocina para afinarlo. Indirectos: empaque, gas y sal, especias o aceite que no anotas (5% por defecto).</p>
-    <p class="note">Ejemplos con precios referenciales de Lima. Recetas base: pollo broaster y chicha morada de <a href="https://www.directoalpaladar.com/recetas-de-carnes-y-aves/receta-pollo-broaster-metodo-peruano-para-conseguir-pollo-crujiente-muy-muy-sabroso">Directo al Paladar</a> (<a href="https://www.directoalpaladar.com/recetas-de-cocteles-y-bebidas/chicha-morada-bebida-peruana-hecha-maiz-frutas-especias">chicha</a>); caldo de gallina de <a href="https://www.infobae.com/peru/2026/09/10/receta-de-caldo-de-gallina/">Infobae</a>. Especias y aceite estimados.</p>
+    <p class="note">Ejemplos con precios referenciales de Lima; el ceviche usa pescado entero a S/ 24 el kg con 60% de aprovechamiento. Recetas base: pollo broaster y chicha morada de <a href="https://www.directoalpaladar.com/recetas-de-carnes-y-aves/receta-pollo-broaster-metodo-peruano-para-conseguir-pollo-crujiente-muy-muy-sabroso">Directo al Paladar</a> (<a href="https://www.directoalpaladar.com/recetas-de-cocteles-y-bebidas/chicha-morada-bebida-peruana-hecha-maiz-frutas-especias">chicha</a>). Especias y aceite estimados.</p>
   </section>
 
   <style>
@@ -144,7 +151,6 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   .bridge p{margin:0 0 10px;font-weight:600}
   .wa{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:12px;text-align:center}
   .copy{margin-top:10px;width:100%}
-  .sign{margin:12px 0 0;font-size:12px;color:var(--soft);text-align:center}
   .up{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:light-dark(#FDE8EA,#3A1D2A);color:var(--red)}
   .up.w{background:light-dark(#EEF2F8,#1B3357);color:var(--soft)}
   .esc{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
@@ -160,18 +166,17 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <div class="verdict" id="verdict"></div>
     <div class="meter" id="meter" aria-hidden="true"><em id="mark"></em><span id="mLab"></span></div>
     <ul class="lines">
+      <li class="hl"><span id="lCosto">Costo por porción</span><b id="costo"></b></li>
       <li><span>Insumos por porción</span><b id="cIns"></b></li>
       <li><span>Indirectos</span><b id="cInd"></b></li>
       <li class="m"><span id="lMerma">Merma pagada</span><b id="cMerma"></b></li>
-      <li><span id="lCosto">Costo por porción</span><b id="costo"></b></li>
       <li><span>Precio sin impuesto</span><b id="neto"></b></li>
       <li><span>Margen por porción</span><b id="margen"></b></li>
       <li><span>Precio sugerido</span><b id="sug"></b></li>
-      <li><span>Lo que más pesa</span><b id="top"></b></li>
     </ul>
     <div class="sim">
-      <label for="ventas">Porciones que vendes al mes</label>
-      <input id="ventas" type="number" inputmode="numeric" min="0" step="10">
+      <div class="inl"><label for="ventas">Porciones que vendes al mes</label>
+      <input id="ventas" type="number" inputmode="numeric" min="0" step="10"></div>
       <p id="mes"></p>
     </div>
     <div class="esc" aria-labelledby="t-esc">
@@ -183,9 +188,7 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
       <p id="eRes" aria-live="polite"></p>
       <p class="note" id="eAl"></p>
     </div>
-    <div class="bridge"><p id="bTxt"></p><a class="wa" id="bWa" target="_blank" rel="noopener" href="https://wa.me/51941361559">Escribir al Ing. Anthony por WhatsApp</a></div>
-    <button type="button" class="copy" id="copy">Copiar resumen</button>
-    <p class="sign">Calculadora del Ing. Anthony Ponce · CIP 386040</p>
+    <div class="bridge"><p id="bTxt"></p><div class="bact"><a class="wa" id="bWa" target="_blank" rel="noopener" href="https://wa.me/51941361559">Escribir por WhatsApp</a><button type="button" class="copy" id="copy">Copiar resumen</button></div></div>
   </aside>
  </div>
 </main>
@@ -194,15 +197,6 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 #planes{background:var(--noche);color:#EAF0F8;padding:clamp(28px,5vw,56px) 0}
 #planes h2{font-size:clamp(32px,5vw,54px);max-width:18ch}
 #planes .lead{max-width:58ch;margin:10px 0 0;font-size:17px;color:#C6D3E8}
-#alzas{padding:clamp(28px,5vw,56px) 0}
-#alzas h2{font-size:clamp(30px,4.6vw,48px);max-width:20ch}
-#alzas .lead{max-width:62ch;margin:10px 0 18px;font-size:17px;color:var(--soft)}
-.alz{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:760px}
-.alz li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-weight:600}
-.alz i{display:block;height:14px;border-radius:7px;background:var(--red);width:var(--w)}
-.alz b{font-family:"IBM Plex Mono",monospace;text-align:right;color:var(--red)}
-.alz-n{max-width:76ch;font-size:15px;color:var(--soft);margin:16px 0 0}
-.alz-n a{color:inherit}
 .fund{display:inline-block;background:var(--menta);color:var(--noche);font-weight:700;border-radius:999px;padding:5px 14px;margin:14px 0 22px;font-size:14px}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan.star{order:-1}}
@@ -235,25 +229,6 @@ footer p{margin:0;max-width:60ch}
 .legal{margin-top:24px;padding-top:14px;border-top:1px solid #2E7F69;font-size:13px;line-height:1.55;color:#CFEDE2}
 .legal p{max-width:none;margin:0 0 6px}
 </style>
-<section id="alzas" aria-labelledby="t-alzas">
-  <div class="wrap">
-    <h2 id="t-alzas">Comanda de alza: lo que más subió en noviembre</h2>
-    <p class="lead">Variación de precios al consumidor en Lima Metropolitana, noviembre frente a octubre de 2026, según el INEI. Elige uno de estos insumos en la calculadora y mira en "¿Y si sube un insumo?" cuánto le pega a tu plato.</p>
-    <ol class="alz">
-    <li><span>Zanahoria</span><i style="--w:100.0%"></i><b>+65.6%</b></li>
-    <li><span>Poro</span><i style="--w:74.7%"></i><b>+49.0%</b></li>
-    <li><span>Betarraga</span><i style="--w:47.1%"></i><b>+30.9%</b></li>
-    <li><span>Bonito</span><i style="--w:36.7%"></i><b>+24.1%</b></li>
-    <li><span>Zapallo macre</span><i style="--w:35.5%"></i><b>+23.3%</b></li>
-    <li><span>Papa huayro</span><i style="--w:33.7%"></i><b>+22.1%</b></li>
-    <li><span>Papa color</span><i style="--w:29.6%"></i><b>+19.4%</b></li>
-    <li><span>Papa blanca</span><i style="--w:27.6%"></i><b>+18.1%</b></li>
-    <li><span>Cebolla de cabeza</span><i style="--w:22.0%"></i><b>+14.4%</b></li>
-    </ol>
-    <p class="alz-n">Azúcar: +2.4% la rubia y +1.2% la blanca (promedio nacional). Limón: el INEI no reporta alza en Lima en noviembre; lo vigilamos porque el ENFEN mantiene la alerta de El Niño Costero. Fuentes: <a href="https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-de-precios.pdf" target="_blank" rel="noopener">INEI, boletín de precios de noviembre 2026</a> y <a href="https://enfen.imarpe.gob.pe/comunicados/" target="_blank" rel="noopener">comunicados del ENFEN</a>. Actualizado el 12 de diciembre de 2026.</p>
-  </div>
-</section>
-
 <section id="planes" aria-labelledby="t-planes">
   <div class="wrap">
     <h2 id="t-planes">Un plato es el comienzo. Protege toda tu carta.</h2>
@@ -306,7 +281,7 @@ footer p{margin:0;max-width:60ch}
       </div>
     </div>
     <div class="legal">
-      <p>© 2026 Anthony Ponce · Ingeniero colegiado, CIP 386040 · RUC 10772825027 · Lima, Perú.</p>
+      <p>© 2026 Anthony Ponce · RUC 10772825027 · Lima, Perú.</p>
       <p>La calculadora, su metodología y los textos de esta página son obra del autor. Puedes usarla gratis para tu negocio; no está permitido copiarla, reproducirla ni usarla con fines comerciales sin autorización escrita.</p>
       <p>Los resultados son referenciales y no constituyen asesoría tributaria ni contable. Los datos que escribes se guardan solo en tu navegador; no se envían a ningún servidor. Esta página no usa cookies de seguimiento.</p>
     </div>
@@ -323,6 +298,118 @@ footer p{margin:0;max-width:60ch}
 </style>
 <div class="bar" id="bar" aria-hidden="true"><b id="bFc">0%</b><span id="bTx">food cost</span><button type="button" id="bGo" tabindex="-1">Ver detalle</button></div>
 
+<style>
+/* ===== Armonía v2: menos scroll, comanda fija, semáforo ===== */
+.wrap{max-width:1320px}
+header{padding:12px 0 12px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:8px}
+.brand,.pill{margin:0}
+.hgrid{display:grid;gap:6px}
+header h1{font-size:clamp(30px,3.6vw,50px);max-width:none;text-wrap:balance}
+header p{margin:0;font-size:clamp(15px,1.4vw,18px);max-width:60ch;text-wrap:pretty}
+@media(min-width:901px){header h1{font-size:min(5.3vw,74px);white-space:nowrap}.hgrid{gap:14px}header p{max-width:none}}
+.chips{padding:10px 0 2px}
+.chips button{min-height:38px;padding:6px 12px;font-size:14px}
+.alza{margin-top:12px;display:grid;gap:8px;background:rgba(11,27,51,.35);border-radius:12px;padding:12px 14px}
+.alza h2{font-size:15px;letter-spacing:.02em;text-transform:uppercase;flex:none;color:#fff}
+.alza h2 span{font-family:"Source Sans 3",sans-serif;text-transform:none;letter-spacing:0;font-weight:600;font-size:12px;color:#C6D3E8;margin-left:6px}
+.alza ol{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.alza ol::-webkit-scrollbar{display:none}
+.alza li{display:flex;flex-direction:column;align-items:flex-start;gap:0;background:#F8D7D4;color:#8E1B12;border:1px solid #E7A39C;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.alza li b{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px}
+.alza li span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.alza details{font-size:13px;color:#DCE6FA}
+.alza summary{cursor:pointer;font-weight:600;display:inline-flex;min-height:28px;align-items:center}
+.alza details p{margin:4px 0 2px;max-width:none;font-size:13px;color:#DCE6FA}
+.alza a{color:#fff}
+main{padding:14px 0 24px}
+.grid{gap:clamp(16px,2vw,28px)}
+@media(min-width:901px){.grid{grid-template-columns:minmax(0,1fr) minmax(360px,430px)}}
+.plato{gap:8px}
+.sec{margin:14px 0 4px}
+.sec h2{font-size:clamp(20px,2vw,24px)}
+.leg{margin:0 0 8px;font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;text-wrap:pretty}
+.leg b{color:var(--ink)}
+.rows{gap:6px}
+.row{padding:8px 10px;gap:6px}
+.row .foot{font-size:13px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.sm{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.sm.g{background:light-dark(#E3F4EC,#12392E);color:light-dark(#0F5D4A,#4FD39A)}
+.sm.a{background:light-dark(#FDF0E1,#3A2A12);color:light-dark(#8A3E00,#FFB870)}
+.sm.r{background:light-dark(#FDE8EA,#3A1D2A);color:light-dark(#B42318,#FF7B86)}
+.row[data-sem=g]{background:light-dark(#EEF8F3,#10302A);border-color:light-dark(#BFE3D1,#1F5545);border-left-color:#0F5D4A}
+.row[data-sem=a]{background:light-dark(#FDF4E7,#33270F);border-color:light-dark(#F1D3A8,#6B4A16);border-left-color:#B45309}
+.row[data-sem=r]{background:light-dark(#F9DEDB,#3D1A20);border-color:light-dark(#E7A39C,#7A2A33);border-left-color:#B42318}
+@media(pointer:fine){input,select{min-height:38px;padding:6px 9px}.row button.x{width:38px}}
+@media(min-width:1280px){.row{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr);column-gap:10px}.row .foot{grid-column:1/-1}.row.sub .top{align-self:end}.row .f{grid-template-columns:minmax(0,.62fr) minmax(0,.7fr) minmax(0,1.9fr) minmax(0,.55fr)}.buy .in{gap:4px}}
+@media(max-width:640px){.plato{grid-template-columns:repeat(3,minmax(0,1fr))}.row .f{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense}.row .f .buy{grid-column:1/-1}}
+.note{font-size:13px;margin-top:8px;text-wrap:pretty}
+.acts{margin-top:8px}
+details.subr{margin-top:12px}
+/* comanda fija */
+.tk{padding:14px 16px 20px}
+@media(min-width:901px){
+  .tk{top:10px;max-height:calc(100vh - 20px);overflow:auto;scrollbar-width:thin;border-bottom:2px solid var(--cobInk);border-radius:12px;margin-bottom:0}
+  .tk::after{display:none}
+  .big b{font-size:clamp(42px,3.6vw,54px)}
+  .tk .lines li{padding:3px 9px}
+  .tk .lines li.hl{padding:5px 10px}
+  .meter{margin-bottom:20px}
+}
+.big{margin-top:6px}
+.verdict{font-size:16px;margin:2px 0 6px}
+.meter{margin:4px 0 22px}
+.stamp{top:38px}
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lines li{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:5px 9px;border-radius:8px;background:light-dark(#F4F7FB,#0F2242);border:1px solid var(--line)}
+.lines li::before{display:none}
+.lines li span{font-size:12px;color:var(--soft);font-weight:600;line-height:1.2}
+.lines li b{font-size:16px;order:0}
+.lines li.hl{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:baseline;background:var(--cob);border-color:var(--cob)}
+.lines li.hl span{color:#DCE6FA;font-size:14px}
+.lines li.hl b{color:#fff;font-size:20px}
+.sim{margin-top:10px;padding-top:8px}
+.inl{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center}
+.inl label{margin:0}
+.sim p{margin:6px 0 0;font-size:15px;text-wrap:pretty}
+.esc{margin-top:10px;padding-top:8px}
+.esc h3{font-size:17px;margin:0 0 6px}
+.esc p{margin:6px 0 0;font-size:15px;text-wrap:pretty}
+.esc .note{font-size:13px}
+.bridge{margin-top:10px;padding:10px 12px}
+.bridge p{font-size:14px;margin:0 0 8px;text-wrap:pretty}
+.bact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
+.bact .wa{min-height:44px;padding:8px 10px;font-size:15px}
+.bact .copy{margin:0;width:auto;border-color:#EAF0F8;color:#EAF0F8;padding:8px 10px;font-size:15px}
+/* planes y pie compactos */
+#planes{padding:clamp(24px,3.5vw,40px) 0}
+#planes h2{font-size:clamp(26px,3.2vw,38px);max-width:none;text-wrap:balance}
+#planes .lead{font-size:16px;max-width:75ch;text-wrap:pretty}
+.fund{margin:10px 0 16px}
+.plans{gap:14px}
+.plan{padding:18px 18px 16px;gap:6px}
+.plan h3{font-size:23px}
+.price{font-size:30px}
+@media(min-width:901px){.plan.star{transform:translateY(-6px)}}
+.fine{margin-top:14px}
+footer{padding-top:clamp(22px,3vw,32px)}
+footer h2{font-size:clamp(24px,2.6vw,30px)}
+.contact{padding:14px 16px}
+.legal{margin-top:16px;padding-top:10px}
+/* móvil */
+@media(max-width:900px){
+  header h1{font-size:32px;line-height:1.05}
+  .brand{font-size:14px}
+  .hrow .pill{font-size:12px}
+  .alza ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tk{margin-bottom:12px}
+  .big b{font-size:56px}
+  p,.note,li{text-wrap:pretty}
+  #planes .lead,footer p{font-size:15px}
+}
+@media(max-width:380px){.lines{grid-template-columns:minmax(0,1fr)}.bact{grid-template-columns:minmax(0,1fr)}}
+</style>
 <datalist id="lib"></datalist>
 
 <script>
@@ -336,7 +423,7 @@ const PRES = {g:{kg:1000,g:1}, ml:{L:1000,ml:1}, und:{und:1,docena:12,ciento:100
 const LIB = [
   ['Pollo entero con hueso','g','kg',85],['Pollo entero deshuesado','g','kg',65],['Pechuga de pollo','g','kg',90],
   ['Gallina en presas','g','kg',80],['Panceta de cerdo','g','kg',85],['Carne de res (bistec)','g','kg',85],
-  ['Pescado entero','g','kg',50],['Filete de pescado','g','kg',95],['Arroz','g','kg',100],['Fideos','g','kg',100],
+  ['Pescado entero','g','kg',50],['Bonito','g','kg',55],['Ají limo','g','kg',80],['Choclo','und','und',100],['Cancha','g','kg',100],['Filete de pescado','g','kg',95],['Arroz','g','kg',100],['Fideos','g','kg',100],
   ['Papa amarilla','g','kg',80],['Papa blanca','g','kg',85],['Camote','g','kg',82],['Yuca','g','kg',75],
   ['Cebolla roja','g','kg',90],['Cebolla china','g','kg',70],['Tomate','g','kg',90],['Zanahoria','g','kg',85],
   ['Ají amarillo','g','kg',75],['Limón (jugo)','g','kg',45],['Culantro','g','kg',60],['Ajo','g','kg',85],
@@ -348,6 +435,7 @@ $('lib').innerHTML = LIB.map(x => `<option value="${x[0]}"></option>`).join('');
 // Alzas oficiales: INEI, precios al consumidor de Lima Metropolitana, noviembre 2026 vs octubre 2026.
 const ALZAS = {
   'zanahoria':{v:65.6, t:'▲ +65.6% en nov-2026 (INEI)'},
+  'bonito':{v:24.1, t:'▲ +24.1% en nov-2026 (INEI)'},
   'papa blanca':{v:18.1, t:'▲ +18.1% en nov-2026 (INEI)'},
   'cebolla roja':{v:14.4, t:'▲ +14.4% en nov-2026 (INEI, cebolla de cabeza)'},
   'azúcar':{v:1.2, t:'▲ +1.2% blanca, +2.4% rubia en nov-2026 (INEI, nacional)'},
@@ -369,11 +457,9 @@ const presets = {
     sub:{n:'Crema de ají pollero',rq:500,ru:'ml',rows:[
       R('Ají amarillo',200,'g',7,1,'kg',75),R('Huacatay',30,'g',10,1,'kg',60),R('Queso fresco',100,'g',22,1,'kg',100),
       R('Aceite vegetal',150,'ml',47,5,'L',100),R('Limón (jugo)',60,'g',6,1,'kg',45)]}},
-  caldo:{nombre:'Caldo de gallina',precio:28,rinde:6,ventas:300,porcion:'plato',rows:[
-    R('Gallina en presas',1500,'g',14,1,'kg',80),R('Fideos',300,'g',5,1,'kg',100),R('Papa amarilla',900,'g',4.5,1,'kg',80),
-    R('Huevo',6,'und',16.5,30,'und',100),R('Cebolla roja',150,'g',3.2,1,'kg',90),R('Zanahoria',120,'g',2.5,1,'kg',85),
-    R('Apio',100,'g',4,1,'kg',80),R('Ajo',15,'g',12,1,'kg',85),R('Kion',20,'g',8,1,'kg',85),
-    R('Hierbabuena',20,'g',10,1,'kg',70),R('Cebolla china',50,'g',5,1,'kg',70),R('Limón (jugo)',150,'g',6,1,'kg',45),R('Orégano seco',2,'g',3,100,'g',100)],
+  ceviche:{nombre:'Ceviche de pescado',precio:35,rinde:1,ventas:500,porcion:'plato',rows:[
+    R('Pescado entero',150,'g',24,1,'kg',60),R('Limón (jugo)',80,'g',6,1,'kg',40),R('Cebolla roja',60,'g',3,1,'kg',90),
+    R('Ají limo',10,'g',12,1,'kg',80),R('Camote',100,'g',3.5,1,'kg',82),R('Choclo',0.5,'und',1.5,1,'und',100),R('Cancha',20,'g',13.5,1,'kg',100)],
     sub:{n:'',rq:'',ru:'ml',rows:[]}},
   chicha:{nombre:'Chicha morada (vaso 300 ml)',precio:6.5,rinde:8,ventas:900,porcion:'vaso',rows:[
     R('Maíz morado',500,'g',6,1,'kg',100),R('Piña',1,'und',4.5,1,'und',100),R('Manzana',300,'g',5,1,'kg',100),
@@ -403,7 +489,7 @@ function rowHTML(r, i, pre){
     <button type="button" class="x" aria-label="Quitar" data-del="${i}">×</button></div>
     <div class="f"><div><label for="q${id}">Cantidad</label><input id="q${id}" data-k="q" type="number" inputmode="decimal" min="0" step="any" value="${esc(r.q)}"></div>
     <div><label>Unidad</label><div style="min-height:44px;display:flex;align-items:center;font-weight:700">${esc(st.sub.ru)}</div></div></div>
-    <div class="foot"><span>Costo según la sub-receta</span><b class="num" id="c${id}"></b></div></div>`;
+    <div class="foot"><span class="tags"><span id="sem${id}"></span><span>Costo según la sub-receta</span></span><b class="num" id="c${id}"></b></div></div>`;
   const pres = Object.keys(PRES[r.u] || PRES.g);
   return `<div class="row" data-i="${i}">
     <div class="top"><div><label for="n${id}">Insumo</label><input id="n${id}" data-k="n" list="lib" value="${esc(r.n)}" autocomplete="off" placeholder="Pollo entero con hueso"></div>
@@ -418,7 +504,7 @@ function rowHTML(r, i, pre){
         <select id="pu${id}" data-k="pu" aria-label="Unidad de la presentación">${pres.map(k=>`<option${k===r.pu?' selected':''}>${k}</option>`).join('')}</select></div></div>
       <div><label for="r${id}">Aprov. %</label><input id="r${id}" data-k="r" type="number" inputmode="decimal" min="1" max="100" step="1" value="${esc(r.r)}"></div>
     </div>
-    <div class="foot"><span><span id="m${id}"></span> <span id="al${id}"></span></span><b class="num" id="c${id}"></b></div></div>`;
+    <div class="foot"><span class="tags"><span id="sem${id}"></span><span id="al${id}"></span><span id="m${id}"></span></span><b class="num" id="c${id}"></b></div></div>`;
 }
 
 function drawRows(){
@@ -438,7 +524,7 @@ function calc(){
   const paint = (list, pre) => list.forEach((r,i) => {
     const c = $('c'+pre+i); if (c) c.textContent = S(cost(r));
     const m = $('m'+pre+i); if (m) { const mm = merma(r); m.textContent = mm > 0.005 ? `Merma pagada: ${S(mm)}` : 'Sin merma'; }
-    const a = $('al'+pre+i); if (a) { const z = alza(r.n); a.className = z ? (z.v ? 'up' : 'up w') : ''; a.textContent = z ? z.t : ''; }
+    const a = $('al'+pre+i); if (a) { const z = alza(r.n); a.className = z ? (z.v ? 'up' : 'up w') : ''; a.textContent = z ? z.t : '';  }
   });
   paint(st.rows,'a'); paint(st.sub.rows,'s');
   const su = subUnit();
@@ -478,7 +564,16 @@ function calc(){
   $('costo').textContent = S(costo); $('neto').textContent = S(neto);
   $('margen').textContent = S(margen); $('sug').textContent = S(sug);
   let ti = -1; costs.forEach((c,i)=>{ if (ti < 0 || c > costs[ti]) ti = i; });
-  $('top').textContent = ti >= 0 && total > 0 ? `${(st.rows[ti].sub ? st.sub.n : st.rows[ti].n) || 'Insumo'} (${P(costs[ti]/total)})` : '—';
+  st.rows.forEach((r,i) => {
+    const el = $('sema'+i), row = el && el.closest('.row'); if (!el) return;
+    if (!(costs[i] > 0) || !(total > 0)) { el.className = ''; el.textContent = ''; row.dataset.sem = ''; return; }
+    const sh = costs[i] / total, pts = fc > 0 ? sh * fc * 10 : null;
+    const lvl = pts !== null ? (pts >= 1.5 ? 'r' : pts >= 0.5 ? 'a' : 'g') : (sh >= 0.3 ? 'r' : sh >= 0.12 ? 'a' : 'g');
+    const lab = {g:'✓ Bajo', a:'! Medio', r:'✖ Crítico'}[lvl];
+    el.className = 'sm ' + lvl; row.dataset.sem = lvl;
+    el.textContent = pts !== null ? `${lab} · +${pts.toLocaleString('es-PE',{minimumFractionDigits:1,maximumFractionDigits:1})} pt` : `${lab} · ${P(sh)} del costo`;
+    el.setAttribute('aria-label', pts !== null ? `${lab.slice(2)}: si sube 10%, tu food cost sube ${pts.toFixed(1)} puntos` : `${lab.slice(2)}: pesa ${P(sh)} del costo`);
+  });
 
   const loss = sobre * ventas;
   $('mes').textContent = !ventas || !neto ? 'Escribe cuántas porciones vendes para ver el impacto.'
@@ -564,7 +659,7 @@ $('copy').addEventListener('click', async () => {
   const lines = [st.nombre || 'Mi plato', `Costo por ${r.por}: ${S(r.costo)}`, `Food cost: ${P(r.fc)} (meta ${P(r.meta)})`,
     `Margen por ${r.por}: ${S(r.margen)}`, `Precio sugerido: ${S(r.sug)}`, `Merma pagada por ${r.por}: ${S(r.mer)}`];
   if (r.ventas && r.sobre > 0) lines.push(`Sobrecosto al mes: ${S(r.sobre * r.ventas)}`);
-  lines.push('', 'Calculado con la calculadora del Ing. Anthony Ponce (CIP 386040) · WhatsApp +51 941 361 559');
+  lines.push('', 'Calculado con la calculadora de Anthony Ponce · WhatsApp +51 941 361 559');
   try { await navigator.clipboard.writeText(lines.join('\n')); $('copy').textContent = 'Copiado'; }
   catch(e) { $('copy').textContent = 'No se pudo copiar'; }
   setTimeout(() => $('copy').textContent = 'Copiar resumen', 1800);
