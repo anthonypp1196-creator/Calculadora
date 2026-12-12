@@ -55,8 +55,8 @@ header p{margin:10px 0 0;font-size:clamp(16px,2.2vw,19px);line-height:1.35;max-w
     </div>
     <section class="alza" aria-labelledby="t-alza">
       <h2 id="t-alza">Comanda de alza <span>INEI · Lima · nov-2026</span></h2>
-      <ol><li title="Zanahoria: +65.6% en noviembre 2026, Lima Metropolitana (INEI)">↑ Zanahoria <b>65.6%</b></li><li title="Poro: +49.0% en noviembre 2026, Lima Metropolitana (INEI)">↑ Poro <b>49.0%</b></li><li title="Betarraga: +30.9% en noviembre 2026, Lima Metropolitana (INEI)">↑ Betarraga <b>30.9%</b></li><li title="Bonito: +24.1% en noviembre 2026, Lima Metropolitana (INEI)">↑ Bonito <b>24.1%</b></li><li title="Zapallo macre: +23.3% en noviembre 2026, Lima Metropolitana (INEI)">↑ Zapallo macre <b>23.3%</b></li><li title="Papa huayro: +22.1% en noviembre 2026, Lima Metropolitana (INEI)">↑ Papa huayro <b>22.1%</b></li><li title="Papa color: +19.4% en noviembre 2026, Lima Metropolitana (INEI)">↑ Papa color <b>19.4%</b></li><li title="Papa blanca: +18.1% en noviembre 2026, Lima Metropolitana (INEI)">↑ Papa blanca <b>18.1%</b></li><li title="Cebolla de cabeza: +14.4% en noviembre 2026, Lima Metropolitana (INEI)">↑ Cebolla de cabeza <b>14.4%</b></li></ol>
-      <details><summary>Fuentes y vigilancia</summary><p>Variación de precios al consumidor en Lima Metropolitana, noviembre frente a octubre de 2026, según el <a href="https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-de-precios.pdf" target="_blank" rel="noopener">boletín de precios del INEI</a>. Azúcar: +2.4% la rubia y +1.2% la blanca (promedio nacional). Limón: el INEI no reporta alza en Lima; lo vigilamos porque el <a href="https://enfen.imarpe.gob.pe/comunicados/" target="_blank" rel="noopener">ENFEN</a> mantiene la alerta de El Niño Costero. Actualizado el 12 de diciembre de 2026.</p></details>
+      <ol><li title="Zanahoria: +65.6% en noviembre 2026, Lima Metropolitana (INEI)"><span>Zanahoria</span><b>▲ +65.6%</b></li><li title="Poro: +49.0% en noviembre 2026, Lima Metropolitana (INEI)"><span>Poro</span><b>▲ +49.0%</b></li><li title="Betarraga: +30.9% en noviembre 2026, Lima Metropolitana (INEI)"><span>Betarraga</span><b>▲ +30.9%</b></li><li title="Bonito: +24.1% en noviembre 2026, Lima Metropolitana (INEI)"><span>Bonito</span><b>▲ +24.1%</b></li><li title="Zapallo macre: +23.3% en noviembre 2026, Lima Metropolitana (INEI)"><span>Zapallo macre</span><b>▲ +23.3%</b></li><li title="Papa huayro: +22.1% en noviembre 2026, Lima Metropolitana (INEI)"><span>Papa huayro</span><b>▲ +22.1%</b></li><li title="Papa color: +19.4% en noviembre 2026, Lima Metropolitana (INEI)"><span>Papa color</span><b>▲ +19.4%</b></li><li title="Papa blanca: +18.1% en noviembre 2026, Lima Metropolitana (INEI)"><span>Papa blanca</span><b>▲ +18.1%</b></li><li title="Cebolla de cabeza: +14.4% en noviembre 2026, Lima Metropolitana (INEI)"><span>Cebolla</span><b>▲ +14.4%</b></li></ol>
+      <details><summary>Fuente: INEI, boletín de precios de noviembre 2026 · ver detalle</summary><p>Variación de precios al consumidor en Lima Metropolitana, noviembre frente a octubre de 2026, según el <a href="https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-de-precios.pdf" target="_blank" rel="noopener">boletín de precios del INEI</a>. Azúcar: +2.4% la rubia y +1.2% la blanca (promedio nacional). Limón: el INEI no reporta alza en Lima; lo vigilamos porque el <a href="https://enfen.imarpe.gob.pe/comunicados/" target="_blank" rel="noopener">ENFEN</a> mantiene la alerta de El Niño Costero. Actualizado el 12 de diciembre de 2026.</p></details>
     </section>
   </div>
 </header>
@@ -104,7 +104,7 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
       <div><label for="meta">Meta %</label><input id="meta" type="number" inputmode="decimal" min="1" max="100" step="1"></div>
     </div>
     <div class="sec"><h2 id="t-receta">Insumos de la receta</h2><span id="rindeTxt" class="num"></span></div>
-    <p class="leg"><b>Semáforo:</b> cuántos puntos sube tu food cost si el insumo sube 10%. <span class="sm g">✓ Bajo</span> <span class="sm a">! Medio</span> <span class="sm r">✖ Crítico</span> <span class="up">Fila rosada = alza INEI</span></p>
+    <p class="leg"><b>Semáforo:</b> cuántos puntos sube tu food cost si el insumo sube 10%. <span class="sm g">✓ Bajo</span> <span class="sm a">! Medio</span> <span class="sm r">✖ Crítico</span> <span class="up">▲ = alza INEI</span></p>
     <div class="rows" id="rows"></div>
     <div class="acts">
       <button type="button" id="add">+ Agregar insumo</button>
@@ -307,17 +307,18 @@ header{padding:12px 0 12px}
 .hgrid{display:grid;gap:6px}
 header h1{font-size:clamp(30px,3.6vw,50px);max-width:none;text-wrap:balance}
 header p{margin:0;font-size:clamp(15px,1.4vw,18px);max-width:60ch;text-wrap:pretty}
-@media(min-width:901px){.hgrid{grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:end;gap:28px}header h1{max-width:19ch}}
+@media(min-width:901px){header h1{font-size:min(5.3vw,74px);white-space:nowrap}.hgrid{gap:14px}header p{max-width:none}}
 .chips{padding:10px 0 2px}
 .chips button{min-height:38px;padding:6px 12px;font-size:14px}
-.alza{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:rgba(11,27,51,.35);border-radius:10px;padding:8px 10px}
+.alza{margin-top:12px;display:grid;gap:8px;background:rgba(11,27,51,.35);border-radius:12px;padding:12px 14px}
 .alza h2{font-size:15px;letter-spacing:.02em;text-transform:uppercase;flex:none;color:#fff}
 .alza h2 span{font-family:"Source Sans 3",sans-serif;text-transform:none;letter-spacing:0;font-weight:600;font-size:12px;color:#C6D3E8;margin-left:6px}
-.alza ol{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;flex:1 1 400px}
+.alza ol{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
 .alza ol::-webkit-scrollbar{display:none}
-.alza li{flex:none;background:#FDECEA;color:#9F1C12;border-left:4px solid #B42318;border-radius:6px;padding:3px 9px;font-size:13px;font-weight:700;white-space:nowrap}
-.alza li b{font-family:"IBM Plex Mono",monospace;font-weight:600}
-.alza details{flex:0 0 100%;font-size:13px;color:#DCE6FA}
+.alza li{display:flex;flex-direction:column;align-items:flex-start;gap:0;background:#F8D7D4;color:#8E1B12;border:1px solid #E7A39C;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.alza li b{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px}
+.alza li span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.alza details{font-size:13px;color:#DCE6FA}
 .alza summary{cursor:pointer;font-weight:600;display:inline-flex;min-height:28px;align-items:center}
 .alza details p{margin:4px 0 2px;max-width:none;font-size:13px;color:#DCE6FA}
 .alza a{color:#fff}
@@ -337,10 +338,9 @@ main{padding:14px 0 24px}
 .sm.g{background:light-dark(#E3F4EC,#12392E);color:light-dark(#0F5D4A,#4FD39A)}
 .sm.a{background:light-dark(#FDF0E1,#3A2A12);color:light-dark(#8A3E00,#FFB870)}
 .sm.r{background:light-dark(#FDE8EA,#3A1D2A);color:light-dark(#B42318,#FF7B86)}
-.row[data-sem=g]{border-left-color:#0F5D4A}
-.row[data-sem=a]{border-left-color:#B45309}
-.row[data-sem=r]{border-left-color:#B42318}
-.row.hot{background:light-dark(#FDECEA,#3A1D2A);border-color:light-dark(#F5C2C0,#6B2A3A)}
+.row[data-sem=g]{background:light-dark(#EEF8F3,#10302A);border-color:light-dark(#BFE3D1,#1F5545);border-left-color:#0F5D4A}
+.row[data-sem=a]{background:light-dark(#FDF4E7,#33270F);border-color:light-dark(#F1D3A8,#6B4A16);border-left-color:#B45309}
+.row[data-sem=r]{background:light-dark(#F9DEDB,#3D1A20);border-color:light-dark(#E7A39C,#7A2A33);border-left-color:#B42318}
 @media(pointer:fine){input,select{min-height:38px;padding:6px 9px}.row button.x{width:38px}}
 @media(min-width:1280px){.row{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr);column-gap:10px}.row .foot{grid-column:1/-1}.row.sub .top{align-self:end}.row .f{grid-template-columns:minmax(0,.62fr) minmax(0,.7fr) minmax(0,1.9fr) minmax(0,.55fr)}.buy .in{gap:4px}}
 @media(max-width:640px){.plato{grid-template-columns:repeat(3,minmax(0,1fr))}.row .f{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense}.row .f .buy{grid-column:1/-1}}
@@ -402,7 +402,7 @@ footer h2{font-size:clamp(24px,2.6vw,30px)}
   header h1{font-size:32px;line-height:1.05}
   .brand{font-size:14px}
   .hrow .pill{font-size:12px}
-  .alza ol{flex-basis:100%}
+  .alza ol{grid-template-columns:repeat(3,minmax(0,1fr))}
   .tk{margin-bottom:12px}
   .big b{font-size:56px}
   p,.note,li{text-wrap:pretty}
@@ -525,7 +525,7 @@ function calc(){
   const paint = (list, pre) => list.forEach((r,i) => {
     const c = $('c'+pre+i); if (c) c.textContent = S(cost(r));
     const m = $('m'+pre+i); if (m) { const mm = merma(r); m.textContent = mm > 0.005 ? `Merma pagada: ${S(mm)}` : 'Sin merma'; }
-    const a = $('al'+pre+i); if (a) { const z = alza(r.n); a.className = z ? (z.v ? 'up' : 'up w') : ''; a.textContent = z ? z.t : ''; a.closest('.row').classList.toggle('hot', !!z?.v); }
+    const a = $('al'+pre+i); if (a) { const z = alza(r.n); a.className = z ? (z.v ? 'up' : 'up w') : ''; a.textContent = z ? z.t : '';  }
   });
   paint(st.rows,'a'); paint(st.sub.rows,'s');
   const su = subUnit();
