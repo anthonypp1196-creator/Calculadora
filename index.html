@@ -124,7 +124,7 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     </details>
 
     <p class="note">Presentación de compra: escribe el precio tal como pagas, por ejemplo S/ 210 por 50 kg (saco) o S/ 16.50 por 30 und (caja de huevos). Aprovechamiento: lo que queda útil después de limpiar o pelar. Al elegir un insumo de la lista se carga un valor referencial; pésalo en tu cocina para afinarlo. Indirectos: empaque, gas y sal, especias o aceite que no anotas (5% por defecto).</p>
-    <p class="note">Ejemplos con precios referenciales de Lima; el ceviche usa pescado entero a S/ 24 el kg con 60% de aprovechamiento. Recetas base: pollo broaster y chicha morada de <a href="https://www.directoalpaladar.com/recetas-de-carnes-y-aves/receta-pollo-broaster-metodo-peruano-para-conseguir-pollo-crujiente-muy-muy-sabroso">Directo al Paladar</a> (<a href="https://www.directoalpaladar.com/recetas-de-cocteles-y-bebidas/chicha-morada-bebida-peruana-hecha-maiz-frutas-especias">chicha</a>). Especias y aceite estimados.</p>
+    <p class="note">Ejemplos con precios referenciales de Lima; el ceviche usa pescado entero a S/ 24 el kg con 50% de aprovechamiento (filete limpio; pesa el tuyo para afinarlo). Recetas base: pollo broaster y chicha morada de <a href="https://www.directoalpaladar.com/recetas-de-carnes-y-aves/receta-pollo-broaster-metodo-peruano-para-conseguir-pollo-crujiente-muy-muy-sabroso">Directo al Paladar</a> (<a href="https://www.directoalpaladar.com/recetas-de-cocteles-y-bebidas/chicha-morada-bebida-peruana-hecha-maiz-frutas-especias">chicha</a>). Especias y aceite estimados.</p>
   </section>
 
   <style>
@@ -471,8 +471,8 @@ const presets = {
     sub:{n:'Crema de ají pollero',rq:500,ru:'ml',rows:[
       R('Ají amarillo',200,'g',7,1,'kg',75),R('Huacatay',30,'g',10,1,'kg',60),R('Queso fresco',100,'g',22,1,'kg',100),
       R('Aceite vegetal',150,'ml',47,5,'L',100),R('Limón (jugo)',60,'g',6,1,'kg',45)]}},
-  ceviche:{nombre:'Ceviche de pescado',precio:35,rinde:1,ventas:500,porcion:'plato',rows:[
-    R('Pescado entero',150,'g',24,1,'kg',60),R('Limón (jugo)',80,'g',6,1,'kg',40),R('Cebolla roja',60,'g',3,1,'kg',90),
+  ceviche:{nombre:'Ceviche de pescado',precio:35,rinde:1,ventas:1200,porcion:'plato',rows:[
+    R('Pescado entero',150,'g',24,1,'kg',50),R('Limón (jugo)',80,'g',6,1,'kg',40),R('Cebolla roja',60,'g',3,1,'kg',90),
     R('Ají limo',10,'g',12,1,'kg',80),R('Camote',100,'g',3.5,1,'kg',82),R('Choclo',0.5,'und',1.5,1,'und',100),R('Cancha',20,'g',13.5,1,'kg',100)],
     sub:{n:'',rq:'',ru:'ml',rows:[]}},
   chicha:{nombre:'Chicha morada (vaso 300 ml)',precio:6.5,rinde:8,ventas:900,porcion:'vaso',rows:[
