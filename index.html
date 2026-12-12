@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calculadora de costo por plato</title>
-<meta name="claude:search" content="Calculadora gratuita de food cost para un plato o bebida de restaurante peruano. Registras insumos con su presentación de compra (saco, caja, botella), merma de limpieza, una sub-receta y gastos indirectos, y ves el costo por porción, el food cost frente a tu meta, el margen y un precio sugerido en un ticket de comanda perforado. Abajo, tres planes de asesoría con precio fundador y botón a WhatsApp. Diseño azul cobalto y verde pino, tipo hoja de costeo de recetas.">
+<meta name="claude:search" content="Calculadora gratuita de food cost para un plato o bebida de restaurante peruano. Registras insumos con su presentación de compra (saco, caja, botella), merma de limpieza, una sub-receta y gastos indirectos, y ves el costo por porción, el food cost frente a tu meta, el margen y un precio sugerido en un ticket de comanda perforado. Simula cuánto le pega a tu plato el alza de un insumo y ve su precio de alerta. Incluye las alzas de noviembre 2026 según el INEI. Abajo, tres planes de asesoría con precio fundador y botón a WhatsApp. Diseño azul cobalto y verde pino, tipo hoja de costeo de recetas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -145,6 +145,13 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   .wa{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:12px;text-align:center}
   .copy{margin-top:10px;width:100%}
   .sign{margin:12px 0 0;font-size:12px;color:var(--soft);text-align:center}
+  .up{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:light-dark(#FDE8EA,#3A1D2A);color:var(--red)}
+  .up.w{background:light-dark(#EEF2F8,#1B3357);color:var(--soft)}
+  .esc{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+  .esc h3{font-size:19px;margin:0 0 8px}
+  .esc .ctl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr);gap:8px}
+  .esc p{margin:8px 0 0}
+  .esc #eRes{font-weight:600}
   </style>
   <aside class="tk" id="res" aria-labelledby="t-res">
     <div class="head"><span id="t-res">Comanda de costo</span><span id="tkName"></span></div>
@@ -167,6 +174,15 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
       <input id="ventas" type="number" inputmode="numeric" min="0" step="10">
       <p id="mes"></p>
     </div>
+    <div class="esc" aria-labelledby="t-esc">
+      <h3 id="t-esc">¿Y si sube un insumo?</h3>
+      <div class="ctl">
+        <div><label for="eIns">Insumo</label><select id="eIns"></select></div>
+        <div><label for="ePct">Sube %</label><input id="ePct" type="number" inputmode="decimal" min="0" step="1"></div>
+      </div>
+      <p id="eRes" aria-live="polite"></p>
+      <p class="note" id="eAl"></p>
+    </div>
     <div class="bridge"><p id="bTxt"></p><a class="wa" id="bWa" target="_blank" rel="noopener" href="https://wa.me/51941361559">Escribir al Ing. Anthony por WhatsApp</a></div>
     <button type="button" class="copy" id="copy">Copiar resumen</button>
     <p class="sign">Calculadora del Ing. Anthony Ponce · CIP 386040</p>
@@ -178,6 +194,15 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 #planes{background:var(--noche);color:#EAF0F8;padding:clamp(28px,5vw,56px) 0}
 #planes h2{font-size:clamp(32px,5vw,54px);max-width:18ch}
 #planes .lead{max-width:58ch;margin:10px 0 0;font-size:17px;color:#C6D3E8}
+#alzas{padding:clamp(28px,5vw,56px) 0}
+#alzas h2{font-size:clamp(30px,4.6vw,48px);max-width:20ch}
+#alzas .lead{max-width:62ch;margin:10px 0 18px;font-size:17px;color:var(--soft)}
+.alz{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:760px}
+.alz li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-weight:600}
+.alz i{display:block;height:14px;border-radius:7px;background:var(--red);width:var(--w)}
+.alz b{font-family:"IBM Plex Mono",monospace;text-align:right;color:var(--red)}
+.alz-n{max-width:76ch;font-size:15px;color:var(--soft);margin:16px 0 0}
+.alz-n a{color:inherit}
 .fund{display:inline-block;background:var(--menta);color:var(--noche);font-weight:700;border-radius:999px;padding:5px 14px;margin:14px 0 22px;font-size:14px}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan.star{order:-1}}
@@ -210,19 +235,38 @@ footer p{margin:0;max-width:60ch}
 .legal{margin-top:24px;padding-top:14px;border-top:1px solid #2E7F69;font-size:13px;line-height:1.55;color:#CFEDE2}
 .legal p{max-width:none;margin:0 0 6px}
 </style>
+<section id="alzas" aria-labelledby="t-alzas">
+  <div class="wrap">
+    <h2 id="t-alzas">Comanda de alza: lo que más subió en noviembre</h2>
+    <p class="lead">Variación de precios al consumidor en Lima Metropolitana, noviembre frente a octubre de 2026, según el INEI. Elige uno de estos insumos en la calculadora y mira en "¿Y si sube un insumo?" cuánto le pega a tu plato.</p>
+    <ol class="alz">
+    <li><span>Zanahoria</span><i style="--w:100.0%"></i><b>+65.6%</b></li>
+    <li><span>Poro</span><i style="--w:74.7%"></i><b>+49.0%</b></li>
+    <li><span>Betarraga</span><i style="--w:47.1%"></i><b>+30.9%</b></li>
+    <li><span>Bonito</span><i style="--w:36.7%"></i><b>+24.1%</b></li>
+    <li><span>Zapallo macre</span><i style="--w:35.5%"></i><b>+23.3%</b></li>
+    <li><span>Papa huayro</span><i style="--w:33.7%"></i><b>+22.1%</b></li>
+    <li><span>Papa color</span><i style="--w:29.6%"></i><b>+19.4%</b></li>
+    <li><span>Papa blanca</span><i style="--w:27.6%"></i><b>+18.1%</b></li>
+    <li><span>Cebolla de cabeza</span><i style="--w:22.0%"></i><b>+14.4%</b></li>
+    </ol>
+    <p class="alz-n">Azúcar: +2.4% la rubia y +1.2% la blanca (promedio nacional). Limón: el INEI no reporta alza en Lima en noviembre; lo vigilamos porque el ENFEN mantiene la alerta de El Niño Costero. Fuentes: <a href="https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-de-precios.pdf" target="_blank" rel="noopener">INEI, boletín de precios de noviembre 2026</a> y <a href="https://enfen.imarpe.gob.pe/comunicados/" target="_blank" rel="noopener">comunicados del ENFEN</a>. Actualizado el 12 de diciembre de 2026.</p>
+  </div>
+</section>
+
 <section id="planes" aria-labelledby="t-planes">
   <div class="wrap">
-    <h2 id="t-planes">Un plato es el comienzo. Costea toda tu carta.</h2>
-    <p class="lead">La calculadora gratuita costea un plato. Para tener toda tu carta con tus insumos, recetas y alertas cuando algo sube, elige un plan.</p>
+    <h2 id="t-planes">Un plato es el comienzo. Protege toda tu carta.</h2>
+    <p class="lead">La calculadora gratuita costea un plato. Para saber qué platos de tu carta pierden margen cuando sube un insumo, y qué hacer antes de que te pase, elige un plan.</p>
     <div class="fund">Precio fundador para los primeros 10 restaurantes</div>
     <div class="plans">
       <article class="plan" style="--rib:#0B1B33">
-        <h3>Carta Clara</h3>
-        <p class="prom">Sabes cuánto te cuesta cada plato.</p>
+        <h3>Escudo de Margen</h3>
+        <p class="prom">Sabes qué plato te pega cada alza y qué hacer antes.</p>
         <div class="price">S/ 250 <small>pago único</small></div>
         <div class="reg"><s>S/ 450</s> precio regular</div>
-        <ul><li>Hasta 15 platos costeados</li><li>Food cost, margen y precio sugerido</li><li>Reunión de 45 minutos</li></ul>
-        <a class="alt go" href="https://wa.me/51941361559?text=Hola%20Ing.%20Anthony%2C%20me%20interesa%20el%20plan%20Carta%20Clara" target="_blank" rel="noopener">Quiero Carta Clara</a>
+        <ul><li>Hasta 15 platos costeados con tus facturas</li><li>Semáforo de exposición y precio de alerta por plato</li><li>Receta B para tus 2 platos más expuestos</li><li>Reunión de 45 minutos, entrega en 48 horas</li></ul>
+        <a class="alt go" href="https://wa.me/51941361559?text=Hola%20Ing.%20Anthony%2C%20me%20interesa%20el%20Escudo%20de%20Margen" target="_blank" rel="noopener">Quiero el Escudo de Margen</a>
       </article>
       <article class="plan star" style="--rib:#1B4DB1">
         <span class="tag2">Más elegido</span>
@@ -230,7 +274,7 @@ footer p{margin:0;max-width:60ch}
         <p class="prom">Cada mes sabes qué plato te hace perder plata, y tu cocina pasa la inspección.</p>
         <div class="price">S/ 590 <small>+ S/ 90 al mes</small></div>
         <div class="reg"><s>S/ 990 + S/ 150 al mes</s> precio regular</div>
-        <ul><li>Hasta 40 platos costeados</li><li>Semáforo y dinero perdido sobre tu meta</li><li>Alerta de insumos que subieron</li><li>Diagnóstico de BPM de 1 hora en tu local</li></ul>
+        <ul><li>Hasta 40 platos costeados</li><li>Semáforo y dinero perdido sobre tu meta</li><li>Alerta de Margen semanal por WhatsApp</li><li>Diagnóstico de BPM de 1 hora en tu local</li></ul>
         <details><summary>Ver todo lo que incluye</summary><ul><li>Actualización de precios y reunión mensual</li><li>Merma y aprovechamiento de tus 10 insumos principales</li><li>Capacitación a tu encargado</li><li>Soporte por WhatsApp</li></ul></details>
         <a class="wa go" href="https://wa.me/51941361559?text=Hola%20Ing.%20Anthony%2C%20me%20interesa%20el%20plan%20Control%20de%20Margen" target="_blank" rel="noopener">Quiero Control de Margen</a>
       </article>
@@ -244,7 +288,7 @@ footer p{margin:0;max-width:60ch}
         <a class="alt go" href="https://wa.me/51941361559?text=Hola%20Ing.%20Anthony%2C%20me%20interesa%20el%20plan%20Socio%20de%20Margen" target="_blank" rel="noopener">Quiero Socio de Margen</a>
       </article>
     </div>
-    <p class="fine">Los planes con pago mensual tienen una permanencia mínima de 3 meses. Al llenarse los 10 cupos de precio fundador, rige el precio regular.</p>
+    <p class="fine">Si contratas Control de Margen dentro de los 14 días siguientes, te descuento lo pagado por el Escudo de Margen. Los planes con pago mensual tienen una permanencia mínima de 3 meses. Al llenarse los 10 cupos de precio fundador, rige el precio regular.</p>
   </div>
 </section>
 
@@ -300,6 +344,16 @@ const LIB = [
   ['Leche','ml','L',100],['Maíz morado','g','kg',100],['Azúcar','g','kg',100],['Harina de trigo','g','kg',100]
 ];
 $('lib').innerHTML = LIB.map(x => `<option value="${x[0]}"></option>`).join('');
+
+// Alzas oficiales: INEI, precios al consumidor de Lima Metropolitana, noviembre 2026 vs octubre 2026.
+const ALZAS = {
+  'zanahoria':{v:65.6, t:'▲ +65.6% en nov-2026 (INEI)'},
+  'papa blanca':{v:18.1, t:'▲ +18.1% en nov-2026 (INEI)'},
+  'cebolla roja':{v:14.4, t:'▲ +14.4% en nov-2026 (INEI, cebolla de cabeza)'},
+  'azúcar':{v:1.2, t:'▲ +1.2% blanca, +2.4% rubia en nov-2026 (INEI, nacional)'},
+  'limón (jugo)':{v:null, t:'En vigilancia por El Niño Costero'}
+};
+const alza = n => ALZAS[String(n || '').trim().toLowerCase()];
 
 const R = (n,q,u,p,pq,pu,r) => ({n,q,u,p,pq,pu,r});
 const presets = {
@@ -364,7 +418,7 @@ function rowHTML(r, i, pre){
         <select id="pu${id}" data-k="pu" aria-label="Unidad de la presentación">${pres.map(k=>`<option${k===r.pu?' selected':''}>${k}</option>`).join('')}</select></div></div>
       <div><label for="r${id}">Aprov. %</label><input id="r${id}" data-k="r" type="number" inputmode="decimal" min="1" max="100" step="1" value="${esc(r.r)}"></div>
     </div>
-    <div class="foot"><span id="m${id}"></span><b class="num" id="c${id}"></b></div></div>`;
+    <div class="foot"><span><span id="m${id}"></span> <span id="al${id}"></span></span><b class="num" id="c${id}"></b></div></div>`;
 }
 
 function drawRows(){
@@ -384,6 +438,7 @@ function calc(){
   const paint = (list, pre) => list.forEach((r,i) => {
     const c = $('c'+pre+i); if (c) c.textContent = S(cost(r));
     const m = $('m'+pre+i); if (m) { const mm = merma(r); m.textContent = mm > 0.005 ? `Merma pagada: ${S(mm)}` : 'Sin merma'; }
+    const a = $('al'+pre+i); if (a) { const z = alza(r.n); a.className = z ? (z.v ? 'up' : 'up w') : ''; a.textContent = z ? z.t : ''; }
   });
   paint(st.rows,'a'); paint(st.sub.rows,'s');
   const su = subUnit();
@@ -436,9 +491,35 @@ function calc(){
   $('bFc').textContent = P(fc);
   $('bFc').style.color = lvl === 'red' ? '#FF7B86' : lvl === 'warn' ? '#FFA45C' : lvl === 'ok' ? '#2FD8A0' : '#EAF0F8';
   $('bTx').textContent = lvl === 'none' ? 'food cost' : `food cost · ${lvl === 'red' ? 'sobre la meta' : lvl === 'warn' ? 'al límite' : 'dentro de la meta'}`;
+  escudo(costs, rinde, ind, costo, neto, meta, por, ti);
   st._r = {costo, neto, fc, sug, margen, sobre, ventas, meta, por, mer: mTot / rinde};
   save();
 }
+
+function escudo(costs, rinde, ind, costo, neto, meta, por, ti){
+  const sel = $('eIns'), opts = [];
+  st.rows.forEach((r,i) => { if (costs[i] > 0) opts.push([i, (r.sub ? st.sub.n : r.n) || 'Insumo ' + (i+1)]); });
+  if (!opts.length) { sel.innerHTML = ''; $('eRes').textContent = 'Agrega insumos con precio para simular un alza.'; $('eAl').textContent = ''; return; }
+  let i = +st.eI;
+  if (!opts.some(o => o[0] === i)) { const hot = opts.filter(o => alza(st.rows[o[0]].n)?.v).sort((a,b) => costs[b[0]] - costs[a[0]])[0]; i = hot ? hot[0] : (ti >= 0 ? ti : opts[0][0]); st.eI = i; st.eP = undefined; }
+  sel.innerHTML = opts.map(o => `<option value="${o[0]}"${o[0]===i?' selected':''}>${esc(o[1])}</option>`).join('');
+  const r = st.rows[i], z = alza(r.n);
+  if (st.eP === undefined || st.eP === '') st.eP = z?.v ? z.v : 20;
+  if (document.activeElement !== $('ePct')) $('ePct').value = st.eP;
+  const pct = (+st.eP || 0) / 100, name = (r.sub ? st.sub.n : r.n) || 'este insumo';
+  const lineP = costs[i] / rinde * (1 + ind), nuevo = costo + lineP * pct;
+  if (!neto) { $('eRes').textContent = `Si ${name} sube ${P(pct)}, tu costo por ${por} pasa de ${S(costo)} a ${S(nuevo)}. Escribe el precio en carta para ver tu food cost.`; $('eAl').textContent = ''; return; }
+  const fc0 = costo / neto, fc1 = nuevo / neto;
+  $('eRes').textContent = `Si ${name} sube ${P(pct)}, tu costo por ${por} pasa de ${S(costo)} a ${S(nuevo)} y tu food cost de ${P(fc0)} a ${P(fc1)}${fc1 > meta ? ': sale de tu meta.' : '.'}`;
+  $('eRes').style.color = fc1 > meta ? 'var(--red)' : 'var(--ok)';
+  const room = meta * neto - costo;
+  let al = '';
+  if (room <= 0) al = 'Este plato ya está sobre tu meta: cualquier alza te resta más margen.';
+  else if (!r.sub && +r.p > 0 && lineP > 0) { const up = room / lineP; al = `Precio de alerta de ${name}: ${S(+r.p * (1 + up))} por ${r.pq} ${r.pu} (hoy ${S(+r.p)}). Si sube más de ${P(up)}, el plato sale de tu meta.`; }
+  $('eAl').textContent = al + ' El Escudo de Margen hace este cálculo con toda tu carta.';
+}
+$('eIns').addEventListener('change', e => { st.eI = +e.target.value; st.eP = undefined; calc(); });
+$('ePct').addEventListener('input', e => { st.eP = e.target.value; calc(); });
 
 function unpress(){ st.preset = null; document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed','false')); }
 function bindRows(box, list){
