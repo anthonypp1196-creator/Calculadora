@@ -49,7 +49,7 @@ header p{margin:10px 0 0;font-size:clamp(16px,2.2vw,19px);line-height:1.35;max-w
     <div class="chips" role="group" aria-label="Cargar un ejemplo">
       <button type="button" data-p="chaufa" id="p-chaufa" style="--c:#E0662A"><i></i>Arroz chaufa con pollo</button>
       <button type="button" data-p="broaster" id="p-broaster" style="--c:#B45309"><i></i>Pollo broaster con papas</button>
-      <button type="button" data-p="caldo" id="p-caldo" style="--c:#0F7A52"><i></i>Caldo de gallina</button>
+      <button type="button" data-p="ceviche" id="p-ceviche" style="--c:#0F7A52"><i></i>Ceviche de pescado</button>
       <button type="button" data-p="chicha" id="p-chicha" style="--c:#6B2D8F"><i></i>Chicha morada</button>
       <button type="button" data-p="vacio" id="p-vacio" style="--c:transparent"><i></i>Mi plato</button>
     </div>
@@ -124,7 +124,7 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     </details>
 
     <p class="note">Presentación de compra: escribe el precio tal como pagas, por ejemplo S/ 210 por 50 kg (saco) o S/ 16.50 por 30 und (caja de huevos). Aprovechamiento: lo que queda útil después de limpiar o pelar. Al elegir un insumo de la lista se carga un valor referencial; pésalo en tu cocina para afinarlo. Indirectos: empaque, gas y sal, especias o aceite que no anotas (5% por defecto).</p>
-    <p class="note">Ejemplos con precios referenciales de Lima. Recetas base: pollo broaster y chicha morada de <a href="https://www.directoalpaladar.com/recetas-de-carnes-y-aves/receta-pollo-broaster-metodo-peruano-para-conseguir-pollo-crujiente-muy-muy-sabroso">Directo al Paladar</a> (<a href="https://www.directoalpaladar.com/recetas-de-cocteles-y-bebidas/chicha-morada-bebida-peruana-hecha-maiz-frutas-especias">chicha</a>); caldo de gallina de <a href="https://www.infobae.com/peru/2026/09/10/receta-de-caldo-de-gallina/">Infobae</a>. Especias y aceite estimados.</p>
+    <p class="note">Ejemplos con precios referenciales de Lima; el ceviche usa pescado entero a S/ 24 el kg con 60% de aprovechamiento. Recetas base: pollo broaster y chicha morada de <a href="https://www.directoalpaladar.com/recetas-de-carnes-y-aves/receta-pollo-broaster-metodo-peruano-para-conseguir-pollo-crujiente-muy-muy-sabroso">Directo al Paladar</a> (<a href="https://www.directoalpaladar.com/recetas-de-cocteles-y-bebidas/chicha-morada-bebida-peruana-hecha-maiz-frutas-especias">chicha</a>). Especias y aceite estimados.</p>
   </section>
 
   <style>
@@ -423,7 +423,7 @@ const PRES = {g:{kg:1000,g:1}, ml:{L:1000,ml:1}, und:{und:1,docena:12,ciento:100
 const LIB = [
   ['Pollo entero con hueso','g','kg',85],['Pollo entero deshuesado','g','kg',65],['Pechuga de pollo','g','kg',90],
   ['Gallina en presas','g','kg',80],['Panceta de cerdo','g','kg',85],['Carne de res (bistec)','g','kg',85],
-  ['Pescado entero','g','kg',50],['Filete de pescado','g','kg',95],['Arroz','g','kg',100],['Fideos','g','kg',100],
+  ['Pescado entero','g','kg',50],['Bonito','g','kg',55],['Ají limo','g','kg',80],['Choclo','und','und',100],['Cancha','g','kg',100],['Filete de pescado','g','kg',95],['Arroz','g','kg',100],['Fideos','g','kg',100],
   ['Papa amarilla','g','kg',80],['Papa blanca','g','kg',85],['Camote','g','kg',82],['Yuca','g','kg',75],
   ['Cebolla roja','g','kg',90],['Cebolla china','g','kg',70],['Tomate','g','kg',90],['Zanahoria','g','kg',85],
   ['Ají amarillo','g','kg',75],['Limón (jugo)','g','kg',45],['Culantro','g','kg',60],['Ajo','g','kg',85],
@@ -435,6 +435,7 @@ $('lib').innerHTML = LIB.map(x => `<option value="${x[0]}"></option>`).join('');
 // Alzas oficiales: INEI, precios al consumidor de Lima Metropolitana, noviembre 2026 vs octubre 2026.
 const ALZAS = {
   'zanahoria':{v:65.6, t:'▲ +65.6% en nov-2026 (INEI)'},
+  'bonito':{v:24.1, t:'▲ +24.1% en nov-2026 (INEI)'},
   'papa blanca':{v:18.1, t:'▲ +18.1% en nov-2026 (INEI)'},
   'cebolla roja':{v:14.4, t:'▲ +14.4% en nov-2026 (INEI, cebolla de cabeza)'},
   'azúcar':{v:1.2, t:'▲ +1.2% blanca, +2.4% rubia en nov-2026 (INEI, nacional)'},
@@ -456,11 +457,9 @@ const presets = {
     sub:{n:'Crema de ají pollero',rq:500,ru:'ml',rows:[
       R('Ají amarillo',200,'g',7,1,'kg',75),R('Huacatay',30,'g',10,1,'kg',60),R('Queso fresco',100,'g',22,1,'kg',100),
       R('Aceite vegetal',150,'ml',47,5,'L',100),R('Limón (jugo)',60,'g',6,1,'kg',45)]}},
-  caldo:{nombre:'Caldo de gallina',precio:28,rinde:6,ventas:300,porcion:'plato',rows:[
-    R('Gallina en presas',1500,'g',14,1,'kg',80),R('Fideos',300,'g',5,1,'kg',100),R('Papa amarilla',900,'g',4.5,1,'kg',80),
-    R('Huevo',6,'und',16.5,30,'und',100),R('Cebolla roja',150,'g',3.2,1,'kg',90),R('Zanahoria',120,'g',2.5,1,'kg',85),
-    R('Apio',100,'g',4,1,'kg',80),R('Ajo',15,'g',12,1,'kg',85),R('Kion',20,'g',8,1,'kg',85),
-    R('Hierbabuena',20,'g',10,1,'kg',70),R('Cebolla china',50,'g',5,1,'kg',70),R('Limón (jugo)',150,'g',6,1,'kg',45),R('Orégano seco',2,'g',3,100,'g',100)],
+  ceviche:{nombre:'Ceviche de pescado',precio:35,rinde:1,ventas:500,porcion:'plato',rows:[
+    R('Pescado entero',150,'g',24,1,'kg',60),R('Limón (jugo)',80,'g',6,1,'kg',40),R('Cebolla roja',60,'g',3,1,'kg',90),
+    R('Ají limo',10,'g',12,1,'kg',80),R('Camote',100,'g',3.5,1,'kg',82),R('Choclo',0.5,'und',1.5,1,'und',100),R('Cancha',20,'g',13.5,1,'kg',100)],
     sub:{n:'',rq:'',ru:'ml',rows:[]}},
   chicha:{nombre:'Chicha morada (vaso 300 ml)',precio:6.5,rinde:8,ventas:900,porcion:'vaso',rows:[
     R('Maíz morado',500,'g',6,1,'kg',100),R('Piña',1,'und',4.5,1,'und',100),R('Manzana',300,'g',5,1,'kg',100),
