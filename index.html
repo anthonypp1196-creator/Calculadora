@@ -33,9 +33,8 @@ header{background:var(--cob);color:#fff;padding:18px 0 16px}
 .pill{display:inline-block;background:var(--menta);color:var(--noche);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
 header h1{font-size:clamp(42px,9vw,74px);letter-spacing:-.01em;max-width:16ch}
 header p{margin:10px 0 0;font-size:clamp(16px,2.2vw,19px);line-height:1.35;max-width:46ch;color:#DCE6FA}
-.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 2px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;scroll-snap-align:start;background:#fff;color:var(--noche);border:2px solid #fff;border-radius:999px;min-height:42px;padding:8px 14px;font-size:15px;display:flex;align-items:center;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 2px}
+.chips button{flex:none;background:#fff;color:var(--noche);border:2px solid #fff;border-radius:999px;min-height:42px;padding:8px 14px;font-size:15px;display:flex;align-items:center;gap:8px}
 .chips button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .chips button[aria-pressed=true]{background:var(--noche);color:#fff;border-color:var(--menta)}
 </style>
@@ -47,11 +46,11 @@ header p{margin:10px 0 0;font-size:clamp(16px,2.2vw,19px);line-height:1.35;max-w
       <p>Pon tus insumos como los compras: por saco, caja o botella. Te digo tu food cost, cuánto deberías cobrar y cuánto te pega si un insumo sube.</p>
     </div>
     <div class="chips" role="group" aria-label="Cargar un ejemplo">
+      <button type="button" data-p="vacio" id="p-vacio" style="--c:transparent"><i></i>Mi plato</button>
       <button type="button" data-p="chaufa" id="p-chaufa" style="--c:#E0662A"><i></i>Arroz chaufa con pollo</button>
       <button type="button" data-p="broaster" id="p-broaster" style="--c:#B45309"><i></i>Pollo broaster con papas</button>
       <button type="button" data-p="ceviche" id="p-ceviche" style="--c:#0F7A52"><i></i>Ceviche de pescado</button>
       <button type="button" data-p="chicha" id="p-chicha" style="--c:#6B2D8F"><i></i>Chicha morada</button>
-      <button type="button" data-p="vacio" id="p-vacio" style="--c:transparent"><i></i>Mi plato</button>
     </div>
     <section class="alza" aria-labelledby="t-alza">
       <h2 id="t-alza">Comanda de alza <span>INEI · Lima · nov-2026</span></h2>
