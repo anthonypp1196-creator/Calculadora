@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calculadora de costo por plato</title>
+<meta name="description" content="Calculadora gratis de food cost para restaurantes en Perú. Calcula el costo por porción, el margen y el precio sugerido de tu plato, simula alzas de insumos y recibe tu ficha de costo por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Cuánto te cuesta de verdad tu plato? Calculadora gratis de food cost">
+<meta property="og:description" content="Costo por porción, margen, precio sugerido y alzas de insumos. Gratis, sin registrarte. Recibe tu ficha de costo por WhatsApp.">
+<meta property="og:url" content="https://anthonypp1196-creator.github.io/Calculadora/">
+<meta property="og:locale" content="es_PE">
 <meta name="claude:search" content="Calculadora gratuita de food cost para un plato o bebida de restaurante peruano. Registras insumos con su presentación de compra (saco, caja, botella), merma de limpieza, una sub-receta y gastos indirectos, y ves el costo por porción, el food cost frente a tu meta, el margen y un precio sugerido en un ticket de comanda perforado. Simula cuánto le pega a tu plato el alza de un insumo y ve su precio de alerta y un semáforo por insumo. Arriba, las alzas de noviembre 2026 según el INEI, sombreadas en rojo. Abajo, tres planes de asesoría con precio fundador y botón a WhatsApp. Diseño azul cobalto y verde pino, tipo hoja de costeo de recetas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -187,7 +193,7 @@ details.subr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
       <p id="eRes" aria-live="polite"></p>
       <p class="note" id="eAl"></p>
     </div>
-    <div class="bridge"><p id="bTxt"></p><div class="bact"><a class="wa" id="bWa" target="_blank" rel="noopener" href="https://wa.me/51941361559">Escribir por WhatsApp</a><button type="button" class="copy" id="copy">Copiar resumen</button></div><p class="pv"><a href="#privacidad">Cómo uso tus datos</a></p></div>
+    <div class="bridge"><p id="bTxt"></p><div class="bact"><a class="wa" id="bWa" target="_blank" rel="noopener" href="https://wa.me/51941361559">Recibe tu ficha por WhatsApp</a><button type="button" class="copy" id="copy">Copiar resumen</button></div><p class="pv">Te respondo con la ficha de costo de tu plato, hecha a mano y gratis. Tu número solo lo uso para atenderte. <a href="#privacidad">Cómo uso tus datos</a></p></div>
   </aside>
  </div>
 </main>
@@ -290,11 +296,11 @@ footer p{margin:0;max-width:60ch}
         <summary>Política de privacidad</summary>
         <p><b>Quién trata tus datos.</b> Anthony Ponce, RUC 10772825027, con domicilio en Mz. I Lote 12, Urb. Ribera de Chillón, Puente Piedra, Lima. Contacto: anthony.pp.1196@gmail.com · +51 941 361 559.</p>
         <p><b>Qué datos.</b> La calculadora no recoge datos personales: lo que escribes se guarda solo en tu navegador, no se envía a ningún servidor y no usamos cookies de seguimiento. Solo recibimos tus datos si nos escribes por WhatsApp o correo: tu nombre, número, correo, el nombre de tu restaurante y la información que decidas compartir (por ejemplo, tu resultado de food cost).</p>
-        <p><b>Para qué.</b> Responder tu consulta, enviarte la cotización que pidas y, si contratas, prestar el servicio y emitir el comprobante. No usamos tus datos para publicidad ni te enviaremos promociones sin tu consentimiento previo y por separado.</p>
+        <p><b>Para qué.</b> Responder tu consulta, prepararte la ficha de costo de tu plato si la pides, enviarte la cotización que pidas y, si contratas, prestar el servicio y emitir el comprobante. No usamos tus datos para publicidad ni te enviaremos promociones sin tu consentimiento previo y por separado.</p>
         <p><b>Con quién se comparten.</b> No los vendemos ni los cedemos a terceros. Para comunicarnos usamos WhatsApp (Meta) y Gmail (Google), cuyos servidores pueden estar fuera del Perú; solo se usan para atenderte.</p>
         <p><b>Cuánto tiempo.</b> Si no contratas, conservamos tu conversación hasta 12 meses y luego la borramos. Si contratas, conservamos los datos mientras dure el servicio y el tiempo que exijan las normas tributarias.</p>
         <p><b>Tus derechos.</b> Puedes pedir acceso, rectificación, cancelación u oposición (derechos ARCO) escribiendo a anthony.pp.1196@gmail.com con el asunto "Datos personales". Respondemos dentro de los plazos de ley. Si no quedas conforme, puedes acudir a la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.</p>
-        <p><b>Al escribirnos</b> por WhatsApp o correo, aceptas que usemos tus datos para estas finalidades, conforme a la Ley N.° 29733 y su reglamento (D. S. 016-2024-JUS). Última actualización: 12 de diciembre de 2026.</p>
+        <p><b>Al escribirnos</b> por WhatsApp o correo, aceptas que usemos tus datos para estas finalidades, conforme a la Ley N.° 29733 y su reglamento (D. S. 016-2024-JUS). Última actualización: 17 de diciembre de 2026.</p>
       </details>
     </div>
   </div>
@@ -595,7 +601,9 @@ function calc(){
   $('bTxt').textContent = lvl === 'red' ? (loss ? `Este plato te cuesta ${S(loss)} de más cada mes. Tu carta tiene más platos así. ¿Los revisamos juntos?` : 'Este plato está sobre tu meta. Tu carta tiene más platos así. ¿Los revisamos juntos?')
     : lvl === 'warn' ? 'Estás al límite de tu meta. Un ajuste de porción o de compra te devuelve margen.'
     : 'Buen plato. ¿Y el resto de tu carta?';
-  $('bWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola Ing. Anthony, costeé ${st.nombre || 'un plato'}: food cost ${P(fc)} con meta ${P(meta)}. Quiero costear mi carta.`)}`;
+  $('bWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(total > 0 && neto > 0
+    ? `Hola Ing. Anthony, quiero mi ficha de costo de ${st.nombre || 'mi plato'}. Me salió: costo por ${por} ${S(costo)}, precio sin impuesto ${S(neto)}, food cost ${P(fc)} (meta ${P(meta)}), margen ${S(margen)}.`
+    : 'Hola Ing. Anthony, quiero la ficha de costo de mi plato.')}`;
   $('bFc').textContent = P(fc);
   $('bFc').style.color = lvl === 'red' ? '#FF7B86' : lvl === 'warn' ? '#FFA45C' : lvl === 'ok' ? '#2FD8A0' : '#EAF0F8';
   $('bTx').textContent = lvl === 'none' ? 'food cost' : `food cost · ${lvl === 'red' ? 'sobre la meta' : lvl === 'warn' ? 'al límite' : 'dentro de la meta'}`;
